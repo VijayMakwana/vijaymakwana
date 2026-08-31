@@ -1,14 +1,53 @@
-# vijaymakwana
+# Vijay Makwana — Senior Mobile Engineer Portfolio
 
-A Flutter codebase for portfolio web and app creation. I have created my portfolio web using this
-simple flutter code. Here is my portfolio website: https://vijaymakwana-87453.web.app/
+Modern, high-performance portfolio website built with **Next.js 15 (App Router)**, **React 19**, **TypeScript**, and **Tailwind CSS**.
 
-This website supports Light and dark theme. Also Its fully dynamic based on color you pass on
-colorscheme seed. For me Its Green, But you can use any color you want.
+🌐 **Live URL:** [https://vijaymakwana-87453.web.app/](https://vijaymakwana-87453.web.app/)
 
-This website is deployed using firebase web hosting. you can
-checkout https://firebase.google.com/docs/hosting for how to deploy web using firebase.
+---
 
-You can create your own portfolio website using this codebase. You just need to clone this repo,
-replace your details and deploy.
+## 🚀 Key Highlights
 
+- **Architecture:** Next.js 15 App Router + React 19 Client/Server components.
+- **Styling & Theme:** Tailwind CSS with light/dark theme switching (`next-themes`).
+- **Typography:** Google Fonts (`Plus Jakarta Sans` & `Inter`).
+- **ATS Resume System:** Integrated printable / copyable ATS resume modal.
+- **Mobile-First & Fully Responsive:** Optimized for mobile screens, tablets, and desktop.
+- **Zero Hydration Mismatch:** Robust client-side hydration boundaries with browser extension attribute sanitization.
+
+---
+
+## 🛠️ Tech Stack
+
+- **Framework:** Next.js 15.5
+- **Library:** React 19
+- **Styling:** Tailwind CSS
+- **Icons:** Lucide React + Custom SVG Brand Badges
+- **Language:** TypeScript
+- **Deployment:** Vercel / Firebase Hosting
+
+---
+
+## 💻 Getting Started Locally
+
+```bash
+# Clone the repository
+git clone git@github.com:VijayMakwana/vijaymakwana.git
+
+# Install dependencies
+npm install
+
+# Run the development server
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+---
+
+## 📦 Production Build
+
+```bash
+npm run build
+npm run start
+```
