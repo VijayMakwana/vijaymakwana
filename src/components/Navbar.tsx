@@ -45,9 +45,13 @@ export function Navbar({ onOpenResume }: NavbarProps) {
           {/* Brand Name & Role */}
           <a
             href="#about"
-            className="flex items-center gap-2 group text-zinc-950 dark:text-zinc-50"
+            onClick={(e) => {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+            className="flex items-center gap-2 group text-zinc-950 dark:text-zinc-50 cursor-pointer"
           >
-            <span className="font-heading font-bold text-sm sm:text-base tracking-tight group-hover:text-zinc-600 dark:group-hover:text-zinc-300 transition-colors">
+            <span className="font-heading font-bold text-sm sm:text-base tracking-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
               {PERSONAL_INFO.name}
             </span>
             <span className="text-zinc-400 dark:text-zinc-600 font-medium hidden sm:inline text-xs">
@@ -64,7 +68,15 @@ export function Navbar({ onOpenResume }: NavbarProps) {
               <a
                 key={link.name}
                 href={link.href}
-                className="px-3 py-1 rounded-lg text-xs font-semibold text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:bg-white dark:hover:bg-zinc-900 transition-all"
+                onClick={
+                  link.href === "#about"
+                    ? (e) => {
+                        e.preventDefault();
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                      }
+                    : undefined
+                }
+                className="px-3 py-1 rounded-lg text-xs font-semibold text-zinc-600 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:bg-white dark:hover:bg-zinc-900 transition-all cursor-pointer"
               >
                 {link.name}
               </a>
@@ -75,9 +87,9 @@ export function Navbar({ onOpenResume }: NavbarProps) {
           <div className="flex items-center gap-2 sm:gap-2.5">
             <button
               onClick={onOpenResume}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-zinc-950 dark:bg-zinc-100 hover:bg-zinc-800 dark:hover:bg-white text-white dark:text-zinc-950 text-xs font-bold transition-all shadow-xs active:scale-95"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-zinc-950 dark:bg-zinc-100 hover:bg-blue-600 dark:hover:bg-blue-600 hover:text-white dark:hover:text-white text-white dark:text-zinc-950 text-xs font-bold transition-all shadow-xs active:scale-95 cursor-pointer"
             >
-              <span>Resume</span>
+              <span>CV</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </button>
 
@@ -87,7 +99,7 @@ export function Navbar({ onOpenResume }: NavbarProps) {
                 setTheme(resolvedTheme === "dark" ? "light" : "dark")
               }
               aria-label="Toggle theme"
-              className="p-2 rounded-xl text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 transition-colors w-8 h-8 flex items-center justify-center"
+              className="p-2 rounded-xl text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 transition-colors w-8 h-8 flex items-center justify-center cursor-pointer"
             >
               {mounted ? (
                 resolvedTheme === "dark" ? (
@@ -118,8 +130,14 @@ export function Navbar({ onOpenResume }: NavbarProps) {
               <a
                 key={link.name}
                 href={link.href}
-                onClick={() => setIsOpen(false)}
-                className="px-3 py-2 rounded-xl text-sm font-semibold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+                onClick={(e) => {
+                  setIsOpen(false);
+                  if (link.href === "#about") {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }
+                }}
+                className="px-3 py-2 rounded-xl text-sm font-semibold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
               >
                 {link.name}
               </a>

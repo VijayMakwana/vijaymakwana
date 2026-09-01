@@ -1,8 +1,10 @@
 "use client";
 
-import React, { useRef } from "react";
-import { X, Printer, Copy, Check } from "lucide-react";
+import React, { useState } from "react";
+import { X, Download, Check } from "lucide-react";
 import { PERSONAL_INFO, EXPERIENCES, SKILL_GROUPS } from "@/data/portfolio-data";
+import { generateResumePDF } from "@/lib/generate-pdf";
+import { FormattedText } from "@/components/FormattedText";
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -10,20 +12,20 @@ interface ResumeModalProps {
 }
 
 export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
-  const [copied, setCopied] = React.useState(false);
-  const resumeRef = useRef<HTMLDivElement>(null);
+  const [downloading, setDownloading] = useState(false);
 
   if (!isOpen) return null;
 
-  const handlePrint = () => {
-    window.print();
-  };
-
-  const handleCopy = () => {
-    if (resumeRef.current) {
-      navigator.clipboard.writeText(resumeRef.current.innerText);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+  const handleDownloadPDF = () => {
+    try {
+      setDownloading(true);
+      generateResumePDF();
+      setTimeout(() => {
+        setDownloading(false);
+      }, 1500);
+    } catch (err) {
+      console.error("Failed to generate PDF:", err);
+      setDownloading(false);
     }
   };
 
@@ -37,137 +39,167 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
 
       {/* Modal Container */}
       <div className="relative w-full max-w-3xl bg-white dark:bg-zinc-950 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-2xl overflow-hidden z-10 my-8 max-h-[90vh] flex flex-col">
-        {/* Top Control Bar */}
+        {/* Top Control Bar with ONLY the Download Button and Close Button */}
         <div className="flex items-center justify-between px-6 py-3.5 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900">
           <div className="text-xs font-semibold text-zinc-700 dark:text-zinc-300">
-            Vijay Makwana — Senior Mobile Engineer (ATS Resume)
+            Vijay Makwana — Senior Mobile Engineer (CV)
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5">
             <button
-              onClick={handleCopy}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-xs font-medium hover:bg-zinc-50 transition-colors"
+              onClick={handleDownloadPDF}
+              disabled={downloading}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs font-semibold shadow-sm transition-all disabled:opacity-75 cursor-pointer"
+              title="Download clean ATS PDF CV"
             >
-              {copied ? (
+              {downloading ? (
                 <>
-                  <Check className="w-3 h-3 text-emerald-600" />
-                  <span>Copied</span>
+                  <Check className="w-3.5 h-3.5 text-white" />
+                  <span>Downloaded!</span>
                 </>
               ) : (
                 <>
-                  <Copy className="w-3 h-3" />
-                  <span>Copy Text</span>
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Download CV (PDF)</span>
                 </>
               )}
             </button>
 
             <button
-              onClick={handlePrint}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-xs font-semibold hover:bg-zinc-800 transition-colors"
-            >
-              <Printer className="w-3 h-3" />
-              <span>Print / PDF</span>
-            </button>
-
-            <button
               onClick={onClose}
-              className="p-1 rounded-lg text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors ml-1"
+              className="p-1.5 rounded-lg text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-200 dark:hover:bg-zinc-800 transition-colors"
+              aria-label="Close modal"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
         </div>
 
-        {/* Printable Resume Body */}
+        {/* Printable ATS CV Body in Times New Roman Serif */}
         <div
-          ref={resumeRef}
-          className="p-8 sm:p-10 overflow-y-auto bg-white text-black font-sans text-xs leading-relaxed"
+          className="resume-print-content p-8 sm:p-12 overflow-y-auto bg-white text-zinc-950 font-serif text-[13px] leading-relaxed select-text"
         >
           {/* Header */}
-          <div className="text-center pb-4 border-b border-zinc-300">
-            <h1 className="text-2xl font-bold tracking-tight uppercase">
+          <div className="text-center pb-3">
+            <h1 className="text-3xl font-bold tracking-tight text-black font-serif">
               {PERSONAL_INFO.name}
             </h1>
-            <h2 className="text-xs font-semibold mt-0.5">
-              Senior Mobile Engineer | Android • Kotlin • Jetpack Compose • Flutter
+            <h2 className="text-sm font-bold mt-1 text-zinc-900 font-serif">
+              Senior Mobile Engineer | Android • Kotlin • Jetpack Compose • Flutter • AI Agentic Engineering
             </h2>
-            <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] text-zinc-600 mt-1.5 font-mono">
-              <span>{PERSONAL_INFO.location}</span>
-              <span>•</span>
-              <span>{PERSONAL_INFO.email}</span>
-              <span>•</span>
-              <a href={PERSONAL_INFO.socialLinks.linkedin} className="underline">
-                LinkedIn
-              </a>
-              <span>•</span>
-              <a href={PERSONAL_INFO.socialLinks.github} className="underline">
-                GitHub
-              </a>
+            <div className="text-xs text-zinc-700 mt-2 space-y-0.5 font-serif">
+              <div>
+                <span>Phone: +91 76008 47698</span>
+                <span className="mx-2 text-zinc-400">|</span>
+                <span>Email: </span>
+                <a href={PERSONAL_INFO.socialLinks.email} className="text-blue-600 hover:underline">
+                  {PERSONAL_INFO.email}
+                </a>
+                <span className="mx-2 text-zinc-400">|</span>
+                <span>Portfolio: </span>
+                <a href="https://vijaymakwana.vercel.app" target="_blank" rel="noreferrer" className="text-blue-600 hover:underline">
+                  https://vijaymakwana.vercel.app
+                </a>
+              </div>
+              <div>
+                <span>LinkedIn: </span>
+                <a href={PERSONAL_INFO.socialLinks.linkedin} target="_blank" rel="noreferrer" className="text-blue-600 hover:underline">
+                  linkedin.com/in/vijay-makwana1511
+                </a>
+                <span className="mx-2 text-zinc-400">|</span>
+                <span>GitHub: </span>
+                <a href={PERSONAL_INFO.socialLinks.github} target="_blank" rel="noreferrer" className="text-blue-600 hover:underline">
+                  github.com/vijaymakwana
+                </a>
+                <span className="mx-2 text-zinc-400">|</span>
+                <span>India</span>
+              </div>
             </div>
           </div>
 
-          {/* Summary */}
-          <div className="py-4 border-b border-zinc-300">
-            <h3 className="text-xs font-bold uppercase tracking-wider mb-1.5">
+          {/* Professional Summary */}
+          <div className="pt-3">
+            <h3 className="text-sm font-bold uppercase tracking-wide text-black border-b border-zinc-900 pb-0.5 mb-1.5 font-serif">
               Professional Summary
             </h3>
-            <p className="text-[11px] text-zinc-800 leading-normal">
-              {PERSONAL_INFO.shortBio} {PERSONAL_INFO.longBio}
+            <p className="text-xs text-zinc-900 leading-relaxed font-serif">
+              Senior Mobile Engineer with <strong>10+ years</strong> of experience architecting high-scale Android applications, cross-platform Flutter products, and AI agentic developer workflows. Specialized in <strong>Jetpack Compose</strong>, modular architecture, offline-first distributed systems, and enterprise POS hardware integration. Designed and delivered mission-critical apps ranging from consumer platforms with <strong>10M+ downloads</strong> (<a href="https://www.tirabeauty.com/" target="_blank" rel="noreferrer" className="text-blue-600 font-bold hover:underline">Tira</a>, <a href="https://play.google.com/store/apps/details?id=co.go.fynd&hl=en-IN" target="_blank" rel="noreferrer" className="text-blue-600 font-bold hover:underline">GoFynd</a>) to offline-first distributed systems on <strong>EPOS</strong> smart devices across zero-connectivity highways (<strong>AbhiBus DriverApp</strong>). Combines deep mobile platform fundamentals with modern AI agentic developer environments (<strong>Claude Code & Codex</strong> across CLI & desktop, <strong>Jira & GitLab MCPs</strong>, branch-isolated task planning, autonomous CI/CD pipelines, and Android CLI simulator testing).
             </p>
           </div>
 
-          {/* Technical Skills */}
-          <div className="py-4 border-b border-zinc-300 space-y-1.5">
-            <h3 className="text-xs font-bold uppercase tracking-wider mb-2">
-              Technical Skills
+          {/* Skills & Tech Stack */}
+          <div className="pt-3.5">
+            <h3 className="text-sm font-bold uppercase tracking-wide text-black border-b border-zinc-900 pb-0.5 mb-2 font-serif">
+              Skills & Tech Stack
             </h3>
-            {SKILL_GROUPS.map((group) => (
-              <div key={group.category} className="text-[11px]">
-                <strong className="font-semibold">{group.category}:</strong>{" "}
-                <span className="text-zinc-800">{group.skills.join(", ")}</span>
-              </div>
-            ))}
+            <div className="space-y-1 text-xs text-zinc-900 font-serif">
+              {SKILL_GROUPS.map((group) => (
+                <div key={group.category}>
+                  <strong className="font-bold text-black">{group.category}:</strong>{" "}
+                  <span>{group.skills.join(", ")}</span>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Work Experience */}
-          <div className="py-4 border-b border-zinc-300 space-y-5">
-            <h3 className="text-xs font-bold uppercase tracking-wider mb-3">
-              Professional Experience
+          <div className="pt-3.5">
+            <h3 className="text-sm font-bold uppercase tracking-wide text-black border-b border-zinc-900 pb-0.5 mb-2 font-serif">
+              Work Experience
             </h3>
 
-            {EXPERIENCES.map((exp) => (
-              <div key={exp.id} className="space-y-1">
-                <div className="flex justify-between items-baseline">
-                  <div>
-                    <span className="font-bold text-xs">{exp.company}</span> —{" "}
-                    <span className="font-semibold">{exp.role}</span>
+            <div className="space-y-3.5">
+              {EXPERIENCES.map((exp) => (
+                <div key={exp.id} className="space-y-1">
+                  {/* Row 1: Company (Left) | Location (Right) */}
+                  <div className="flex justify-between items-baseline font-serif">
+                    <a
+                      href={exp.companyUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-bold text-xs text-blue-600 hover:underline"
+                    >
+                      {exp.company}
+                    </a>
+                    <span className="font-bold text-xs text-black">
+                      {exp.location}
+                    </span>
                   </div>
-                  <div className="text-[11px] font-mono text-zinc-600">
-                    {exp.period} | {exp.location}
-                  </div>
-                </div>
 
-                <ul className="list-disc list-outside pl-4 space-y-1 text-[11px] text-zinc-800">
-                  {exp.highlights.map((hl, i) => (
-                    <li key={i}>{hl}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+                  {/* Row 2: Role (Left) | Dates (Right) */}
+                  <div className="flex justify-between items-baseline italic text-xs text-zinc-800 font-serif">
+                    <span>{exp.role}</span>
+                    <span>{exp.period}</span>
+                  </div>
+
+                  {/* Bullets */}
+                  <ul className="list-disc list-outside pl-4 space-y-1 text-xs text-zinc-900 font-serif">
+                    {exp.highlights.map((hl, i) => (
+                      <li key={i}>
+                        <FormattedText text={hl} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Education */}
-          <div className="pt-4">
-            <h3 className="text-xs font-bold uppercase tracking-wider mb-1.5">
+          <div className="pt-3.5">
+            <h3 className="text-sm font-bold uppercase tracking-wide text-black border-b border-zinc-900 pb-0.5 mb-1.5 font-serif">
               Education
             </h3>
-            <div className="flex justify-between items-baseline text-[11px]">
-              <div>
-                <strong className="font-semibold">{PERSONAL_INFO.education.degree}</strong>{" "}
-                — {PERSONAL_INFO.education.institution}
+            <div className="space-y-0.5 text-xs font-serif">
+              <div className="flex justify-between items-baseline">
+                <strong className="font-bold text-black">
+                  {PERSONAL_INFO.education.institution}
+                </strong>
+                <span className="font-bold text-black">Ahmedabad, India</span>
               </div>
-              <div className="font-mono text-zinc-600">
-                {PERSONAL_INFO.education.period}
+              <div className="flex justify-between items-baseline italic text-zinc-800">
+                <span>{PERSONAL_INFO.education.degree}</span>
+                <span>{PERSONAL_INFO.education.period}</span>
               </div>
             </div>
           </div>

@@ -3,6 +3,7 @@
 import React from "react";
 import { ArrowUpRight, Cpu, ShieldCheck, Printer, CreditCard } from "lucide-react";
 import { FEATURED_PROJECTS } from "@/data/portfolio-data";
+import { GooglePlayIcon } from "@/components/BrandIcons";
 
 function GooglePlayColoredBadge({ url }: { url: string }) {
   return (
@@ -10,26 +11,9 @@ function GooglePlayColoredBadge({ url }: { url: string }) {
       href={url}
       target="_blank"
       rel="noreferrer"
-      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-950 dark:bg-zinc-100 hover:bg-zinc-800 dark:hover:bg-white text-white dark:text-zinc-950 text-xs font-medium transition-colors"
+      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-950 dark:bg-zinc-100 hover:bg-blue-600 dark:hover:bg-blue-600 hover:text-white dark:hover:text-white text-white dark:text-zinc-950 text-xs font-medium transition-colors"
     >
-      <svg className="w-3.5 h-3.5" viewBox="0 0 24 24">
-        <path
-          fill="#4285F4"
-          d="M3.609 1.814L13.793 12 3.61 22.186a2.38 2.38 0 0 1-.61-1.636V3.45c0-.623.228-1.2.61-1.636z"
-        />
-        <path
-          fill="#34A853"
-          d="M14.849 13.056l2.42 2.42-12.023 6.94a1.868 1.868 0 0 1-.778.204l10.381-9.564z"
-        />
-        <path
-          fill="#EA4335"
-          d="M14.849 10.944L4.468 1.38a1.868 1.868 0 0 1 .778.204l12.023 6.94-2.42 2.42z"
-        />
-        <path
-          fill="#FBBC05"
-          d="M18.365 13.056l3.882-2.242c1.077-.622 1.077-1.636 0-2.258l-3.882-2.242-2.148 2.148 2.148 2.594z"
-        />
-      </svg>
+      <GooglePlayIcon className="w-3.5 h-3.5" />
       <span>Google Play</span>
       <ArrowUpRight className="w-3 h-3 opacity-75" />
     </a>
@@ -76,10 +60,10 @@ export function ProjectsSection() {
                   <div className="my-2.5 p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-900 dark:text-amber-300 text-xs font-normal space-y-1">
                     <div className="font-medium flex items-center gap-1.5">
                       <CreditCard className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-                      <span>Private Operator Platform • Payswiff EPOS Smart Hardware</span>
+                      <span>Private Operator Platform • EPOS Smart Hardware</span>
                     </div>
                     <p className="text-[11px] text-zinc-700 dark:text-zinc-300 leading-tight">
-                      Shipped via private EPOS store with attached thermal ticket printer, Tap-to-Pay card payments, UPI QR, and AES-GCM/RSA data cryptography.
+                      Shipped via private EPOS enterprise distribution with attached thermal ticket printer, Tap-to-Pay card payments, UPI QR, and AES-GCM/RSA data cryptography.
                     </p>
                   </div>
                 )}
@@ -120,8 +104,8 @@ export function ProjectsSection() {
                   )}
                   {project.isPrivateEnterprise && (
                     <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 text-xs font-normal border border-zinc-200 dark:border-zinc-700">
-                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                      <span>Payswiff Store</span>
+                      <ShieldCheck className="w-3.5 h-3.5 text-blue-600" />
+                      <span>EPOS Store</span>
                     </span>
                   )}
                   {project.webUrl && (
@@ -136,7 +120,7 @@ export function ProjectsSection() {
                     </a>
                   )}
                   {project.downloads && (
-                    <span className="text-xs font-mono font-semibold text-emerald-700 dark:text-emerald-400 ml-auto">
+                    <span className="text-xs font-mono font-semibold text-blue-700 dark:text-blue-400 ml-auto">
                       {project.downloads}
                     </span>
                   )}

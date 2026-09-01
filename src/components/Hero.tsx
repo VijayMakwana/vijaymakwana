@@ -6,20 +6,16 @@ import {
   MapPin,
   ArrowUpRight,
   FileText,
-  Mail,
   Bot,
 } from "lucide-react";
 import { PERSONAL_INFO, QUICK_STATS } from "@/data/portfolio-data";
+import {
+  GmailIcon,
+  LinkedInIcon,
+  StackOverflowIcon,
+} from "@/components/BrandIcons";
 
-function LinkedInColoredIcon({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="#0A66C2">
-      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.64a1.64 1.64 0 1 0 0 3.28 1.64 1.64 0 0 0 0-3.28z" />
-    </svg>
-  );
-}
-
-function GitHubColoredIcon({ className }: { className?: string }) {
+function GitHubIcon({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="currentColor">
       <path
@@ -31,34 +27,31 @@ function GitHubColoredIcon({ className }: { className?: string }) {
   );
 }
 
-function StackOverflowColoredIcon({ className }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="#F58025">
-      <path d="M18.986 21.865v-6.408h2.134V24H2.88v-8.543h2.134v6.408h13.972zM6.079 17.596l11.458 2.404.494-2.079-11.458-2.404-.494 2.079zm1.332-5.467l10.74 5.093.908-1.936-10.74-5.093-.908 1.936zm2.846-5.111l9.406 7.288 1.304-1.696-9.406-7.288-1.304 1.696zm4.84-4.524l7.26 9.428 1.693-1.307-7.26-9.428-1.693 1.307zM18.026 0l-1.954 1.018 5.674 10.457 1.954-1.018L18.026 0z" />
-    </svg>
-  );
-}
-
 interface HeroProps {
   onOpenResume: () => void;
 }
 
 export function Hero({ onOpenResume }: HeroProps) {
   return (
-    <section id="about" className="pt-28 sm:pt-32 pb-12">
+    <section id="about" className="pt-24 pb-8 sm:pt-28 sm:pb-12 scroll-mt-20">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
-        {/* Profile Card Header */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pb-8 border-b border-zinc-200 dark:border-zinc-800">
-          <div className="flex items-center gap-6">
-            {/* Clean Circular Profile Picture */}
-            <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-full overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 shrink-0">
-              <Image
-                src={PERSONAL_INFO.avatarUrl}
-                alt={PERSONAL_INFO.name}
-                fill
-                priority
-                className="object-cover object-top scale-105"
-                sizes="(max-width: 768px) 112px, 144px"
+        {/* Top Profile Intro Block */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pb-6 border-b border-zinc-200 dark:border-zinc-800">
+          <div className="flex items-center gap-4">
+            {/* Real Avatar Image with Active Green Presence Ring */}
+            <div className="relative">
+              <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden ring-2 ring-zinc-200 dark:ring-zinc-800 bg-zinc-100 dark:bg-zinc-800">
+                <Image
+                  src={PERSONAL_INFO.avatarUrl}
+                  alt={PERSONAL_INFO.name}
+                  fill
+                  className="object-cover"
+                  priority
+                />
+              </div>
+              <span
+                className="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 rounded-full border-2 border-white dark:border-zinc-950"
+                title="Active Senior Engineer"
               />
             </div>
 
@@ -69,7 +62,7 @@ export function Hero({ onOpenResume }: HeroProps) {
                   {PERSONAL_INFO.name}
                 </h1>
                 <span
-                  className="w-2 h-2 rounded-full bg-emerald-500 inline-block"
+                  className="w-2 h-2 rounded-full bg-blue-500 inline-block"
                   title="Available for opportunities"
                 />
               </div>
@@ -84,7 +77,7 @@ export function Hero({ onOpenResume }: HeroProps) {
                   <MapPin className="w-3 h-3 text-zinc-500" />
                   <span>{PERSONAL_INFO.location}</span>
                 </span>
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-normal bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/80">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-normal bg-blue-50 dark:bg-blue-950/40 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800/80">
                   <span>10+ Years Experience</span>
                 </span>
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-normal bg-purple-50 dark:bg-purple-950/40 text-purple-800 dark:text-purple-300 border border-purple-200 dark:border-purple-800/80">
@@ -99,16 +92,16 @@ export function Hero({ onOpenResume }: HeroProps) {
           <div className="flex items-center gap-2.5 self-stretch sm:self-auto justify-start">
             <button
               onClick={onOpenResume}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-zinc-950 dark:bg-zinc-100 hover:bg-zinc-800 dark:hover:bg-white text-white dark:text-zinc-950 text-xs font-medium transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-zinc-950 dark:bg-zinc-100 hover:bg-blue-600 dark:hover:bg-blue-600 hover:text-white dark:hover:text-white text-white dark:text-zinc-950 text-xs font-medium transition-colors"
             >
               <FileText className="w-3.5 h-3.5" />
-              <span>Resume</span>
+              <span>View CV</span>
             </button>
             <a
               href={PERSONAL_INFO.socialLinks.email}
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-900 dark:text-zinc-100 text-xs font-medium transition-colors bg-white dark:bg-zinc-900"
             >
-              <Mail className="w-3.5 h-3.5 text-zinc-700 dark:text-zinc-300" />
+              <GmailIcon className="w-3.5 h-3.5" />
               <span>Email Me</span>
             </a>
           </div>
@@ -119,14 +112,14 @@ export function Hero({ onOpenResume }: HeroProps) {
           {/* Core Hook */}
           <p className="text-base sm:text-lg font-medium text-zinc-950 dark:text-zinc-50 leading-snug">
             Building high-scale, offline-first Android platforms and cross-platform Flutter applications reaching{" "}
-            <span className="font-semibold text-zinc-950 dark:text-white underline decoration-emerald-500/50 decoration-2 underline-offset-4">
+            <span className="font-semibold text-zinc-950 dark:text-white underline decoration-blue-500/50 decoration-2 underline-offset-4">
               10M+ downloads
             </span>
             , augmented with modern AI agentic workflows.
           </p>
 
           <p className="text-zinc-800 dark:text-zinc-200">
-            Currently at <strong className="font-semibold text-zinc-950 dark:text-white">AbhiBus</strong>, leading mobile architecture for an enterprise DriverApp deployed directly on <strong className="font-semibold text-zinc-950 dark:text-white">Payswiff EPOS smart devices</strong>. The system operates as an offline-first distributed engine supporting ticket sales, built-in thermal receipt printing, Tap-to-Pay EMV/UPI payments, and AES-GCM/RSA data security across zero-connectivity highway corridors.
+            Currently at <strong className="font-semibold text-zinc-950 dark:text-white">AbhiBus</strong>, leading mobile architecture for an enterprise DriverApp deployed directly on <strong className="font-semibold text-zinc-950 dark:text-white">EPOS smart devices</strong>. The system operates as an offline-first distributed engine supporting ticket sales, built-in thermal receipt printing, Tap-to-Pay EMV/UPI payments, and AES-GCM/RSA data security across zero-connectivity highway corridors.
           </p>
 
           <p className="text-zinc-800 dark:text-zinc-200">
@@ -134,12 +127,12 @@ export function Hero({ onOpenResume }: HeroProps) {
             <span className="font-semibold text-zinc-950 dark:text-white">10M+ downloads</span>,{" "}
             <span className="font-semibold text-zinc-950 dark:text-white">99.8% crash-free</span>
             ), built PixelBin (an AI photo editor with Flutter Isolates & Custom Canvas achieving{" "}
-            <span className="font-semibold text-emerald-700 dark:text-emerald-400">40% latency reduction</span>
+            <span className="font-semibold text-blue-700 dark:text-blue-400">40% latency reduction</span>
             ), and modernized Fynd Store OS with Jetpack Compose.
           </p>
 
           <p className="text-zinc-800 dark:text-zinc-200">
-            I actively integrate <strong className="font-semibold text-zinc-950 dark:text-white">AI agentic environments</strong> (Claude Code, Antigravity, Cursor, and custom coding agents) into production workflows—accelerating automated test authoring, architectural refactoring, and CI/CD quality guardrails.
+            I actively integrate <strong className="font-semibold text-zinc-950 dark:text-white">AI agentic engineering</strong> into production workflows—leveraging <strong className="font-semibold text-zinc-950 dark:text-white">Claude Code & Codex</strong> across CLI and desktop environments. I divide complex features into granular subtasks, plan and review implementation architectures, and execute within branch-isolated Git environments. My workflows utilize <strong className="font-semibold text-zinc-950 dark:text-white">Jira & GitLab MCPs</strong> for automated issue tracking and MR reviews, fully autonomous GitLab CI/CD pipelines (test matrices, coverage, lint gates, release builds, and Firebase App Distribution), and Android CLI simulator test automation.
           </p>
         </div>
 
@@ -160,7 +153,7 @@ export function Hero({ onOpenResume }: HeroProps) {
           ))}
         </div>
 
-        {/* Social Links Row with Official Brand Colors */}
+        {/* Social Links Row with Clean Monochrome Styling */}
         <div className="flex flex-wrap items-center gap-3 pt-5 text-xs font-normal">
           <span className="font-mono uppercase text-[11px] text-zinc-500 mr-1">
             Connect:
@@ -171,7 +164,7 @@ export function Hero({ onOpenResume }: HeroProps) {
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700 transition-colors"
           >
-            <LinkedInColoredIcon className="w-3.5 h-3.5" />
+            <LinkedInIcon className="w-3.5 h-3.5" />
             <span className="font-medium">LinkedIn</span>
             <ArrowUpRight className="w-3 h-3 text-zinc-400" />
           </a>
@@ -181,7 +174,7 @@ export function Hero({ onOpenResume }: HeroProps) {
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700 transition-colors"
           >
-            <GitHubColoredIcon className="w-3.5 h-3.5 text-zinc-900 dark:text-zinc-100" />
+            <GitHubIcon className="w-3.5 h-3.5 text-zinc-900 dark:text-zinc-100" />
             <span className="font-medium">GitHub</span>
             <ArrowUpRight className="w-3 h-3 text-zinc-400" />
           </a>
@@ -191,7 +184,7 @@ export function Hero({ onOpenResume }: HeroProps) {
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-800/80 hover:bg-zinc-200 dark:hover:bg-zinc-700 text-zinc-900 dark:text-zinc-100 border border-zinc-200 dark:border-zinc-700 transition-colors"
           >
-            <StackOverflowColoredIcon className="w-3.5 h-3.5" />
+            <StackOverflowIcon className="w-3.5 h-3.5" />
             <span className="font-medium">Stack Overflow</span>
             <ArrowUpRight className="w-3 h-3 text-zinc-400" />
           </a>
