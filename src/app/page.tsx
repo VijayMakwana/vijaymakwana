@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { ExperienceSection } from "@/components/ExperienceSection";
+import { PlatformExperienceSection } from "@/components/PlatformExperienceSection";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { SkillsSection } from "@/components/SkillsSection";
 import { ContactSection } from "@/components/ContactSection";
@@ -37,6 +38,9 @@ export default function Home() {
 
       {/* Work Experience */}
       <ExperienceSection />
+
+      {/* Mobile Platform & Release Capabilities */}
+      <PlatformExperienceSection />
 
       {/* Projects & Applications */}
       <ProjectsSection />

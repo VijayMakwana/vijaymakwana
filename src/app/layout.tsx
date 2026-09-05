@@ -17,25 +17,30 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://vijaymakwana-87453.web.app"),
-  title: "Vijay Makwana — Senior Mobile Engineer",
+  title: "Vijay Makwana — Senior Mobile Engineer | Android • Flutter • iOS",
   description:
-    "Senior Mobile Engineer with 10+ years of experience building high-performance Android applications, Jetpack Compose systems, and Flutter products.",
+    "Senior Mobile Engineer with 10+ years of experience building, shipping and maintaining production mobile applications across Android, Flutter and iOS.",
   keywords: [
     "Vijay Makwana",
     "Senior Mobile Engineer",
     "Senior Android Engineer",
-    "Kotlin",
-    "Jetpack Compose",
     "Flutter",
+    "iOS",
+    "Kotlin",
+    "Dart",
+    "TypeScript",
+    "Jetpack Compose",
+    "MethodChannel",
     "Offline-First",
     "Mobile Architecture",
-    "AI Agentic Workflows",
+    "AI Agentic Engineering",
+    "Abhibus - Ixigo",
   ],
   authors: [{ name: "Vijay Makwana" }],
   openGraph: {
-    title: "Vijay Makwana — Senior Mobile Engineer",
+    title: "Vijay Makwana — Senior Mobile Engineer | Android • Flutter • iOS",
     description:
-      "10+ Years of Android, Jetpack Compose, Flutter, and Offline-First Architecture experience.",
+      "10+ Years of Android, Flutter, iOS, and Offline-First Architecture experience.",
     url: "https://vijaymakwana-87453.web.app/",
     siteName: "Vijay Makwana Portfolio",
     images: [

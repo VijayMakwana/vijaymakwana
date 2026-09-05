@@ -2,7 +2,12 @@
 
 import React, { useState } from "react";
 import { X, Download, Check } from "lucide-react";
-import { PERSONAL_INFO, EXPERIENCES, SKILL_GROUPS } from "@/data/portfolio-data";
+import {
+  PERSONAL_INFO,
+  EXPERIENCES,
+  SKILL_GROUPS,
+  MOBILE_PLATFORM_EXPERIENCE,
+} from "@/data/portfolio-data";
 import { generateResumePDF } from "@/lib/generate-pdf";
 import { FormattedText } from "@/components/FormattedText";
 
@@ -85,7 +90,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
               {PERSONAL_INFO.name}
             </h1>
             <h2 className="text-sm font-bold mt-1 text-zinc-900 font-serif">
-              Senior Mobile Engineer | Android • Kotlin • Jetpack Compose • Flutter • AI Agentic Engineering
+              Senior Mobile Engineer | Android • Flutter • iOS • Kotlin • Dart • TypeScript
             </h2>
             <div className="text-xs text-zinc-700 mt-2 space-y-0.5 font-serif">
               <div>
@@ -123,7 +128,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
               Professional Summary
             </h3>
             <p className="text-xs text-zinc-900 leading-relaxed font-serif">
-              Senior Mobile Engineer with <strong>10+ years</strong> of experience architecting high-scale Android applications, cross-platform Flutter products, and AI agentic developer workflows. Specialized in <strong>Jetpack Compose</strong>, modular architecture, offline-first distributed systems, and enterprise POS hardware integration. Designed and delivered mission-critical apps ranging from consumer platforms with <strong>10M+ downloads</strong> (<a href="https://www.tirabeauty.com/" target="_blank" rel="noreferrer" className="text-blue-600 font-bold hover:underline">Tira</a>, <a href="https://play.google.com/store/apps/details?id=co.go.fynd&hl=en-IN" target="_blank" rel="noreferrer" className="text-blue-600 font-bold hover:underline">GoFynd</a>) to offline-first distributed systems on <strong>EPOS</strong> smart devices across zero-connectivity highways (<strong>AbhiBus DriverApp</strong>). Combines deep mobile platform fundamentals with modern AI agentic developer environments (<strong>Claude Code & Codex</strong> across CLI & desktop, <strong>Jira & GitLab MCPs</strong>, branch-isolated task planning, autonomous CI/CD pipelines, and Android CLI simulator testing).
+              Senior Mobile Engineer with <strong>10+ years</strong> of experience building, shipping and maintaining production mobile applications across Android, Flutter and iOS. Strong background in <strong>Kotlin, Dart, Flutter and TypeScript</strong>, with hands-on experience in scalable mobile architecture, REST/API integration, automated testing, CI/CD, offline-first systems, payments, native platform integrations and production support. Delivered consumer applications at <strong>10M+ download scale</strong> with a <strong>99.8% crash-free rate</strong>, and developed and published Flutter applications for both Android and iOS. Experienced in integrating native platform capabilities through <strong>Flutter MethodChannel, including native iOS code</strong>, and in building <strong>AI-agentic engineering workflows</strong> and automated development/release flows using <strong>Claude Code, Codex</strong> and engineering-tool integrations.
             </p>
           </div>
 
@@ -180,6 +185,21 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                       </li>
                     ))}
                   </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Mobile Platform & Release Experience */}
+          <div className="pt-3.5">
+            <h3 className="text-sm font-bold uppercase tracking-wide text-black border-b border-zinc-900 pb-0.5 mb-2 font-serif">
+              Mobile Platform & Release Experience
+            </h3>
+            <div className="space-y-1.5 text-xs text-zinc-900 font-serif">
+              {MOBILE_PLATFORM_EXPERIENCE.map((item) => (
+                <div key={item.title}>
+                  <strong className="font-bold text-black">{item.title}:</strong>{" "}
+                  <span>{item.description}</span>
                 </div>
               ))}
             </div>

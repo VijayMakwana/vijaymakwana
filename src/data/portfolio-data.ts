@@ -31,21 +31,28 @@ export interface SkillGroup {
   skills: string[];
 }
 
+export interface PlatformExperienceItem {
+  title: string;
+  description: string;
+}
+
 export const PERSONAL_INFO = {
   name: "Vijay Makwana",
   title: "Senior Mobile Engineer",
-  headline: "Android • Kotlin • Jetpack Compose • Flutter • AI Agentic Engineering",
+  headline: "Android • Flutter • iOS • Kotlin • Dart • TypeScript",
   location: "India",
+  phone: "+91 76008 47698",
   email: "makwanavijay153@gmail.com",
+  portfolioUrl: "https://vijaymakwana.vercel.app",
   experienceYears: "10+",
   avatarUrl: "/assets/vijay_profile.jpg",
   shortBio:
-    "Senior Mobile Engineer with 10+ years of experience architecting high-scale Android applications, cross-platform Flutter products, and AI agentic developer workflows. Specialized in Jetpack Compose, modular architecture, offline-first distributed systems, and enterprise POS hardware integration.",
+    "Senior Mobile Engineer with 10+ years of experience building, shipping and maintaining production mobile applications across Android, Flutter and iOS. Strong background in Kotlin, Dart, Flutter and TypeScript, with hands-on experience in scalable mobile architecture, REST/API integration, automated testing, CI/CD, offline-first systems, payments, native platform integrations (MethodChannel & iOS) and production support.",
   longBio:
-    "Over the past decade, I've designed and delivered mission-critical applications ranging from consumer platforms with 10M+ downloads (Tira, GoFynd) to offline-first distributed systems running on EPOS smart devices across zero-connectivity highways (AbhiBus DriverApp). I combine deep mobile platform fundamentals with modern AI agentic developer environments (Claude Code & Codex across CLI & desktop apps, Jira/GitLab MCPs, branch-isolated task planning, autonomous CI/CD pipelines, and Android CLI simulator testing) for high-velocity, production-grade delivery.",
+    "Over the past decade, I've designed and delivered mission-critical applications ranging from consumer platforms with 10M+ downloads (Tira, GoFynd) to offline-first distributed systems running on EPOS smart devices across zero-connectivity highways (Abhibus - Ixigo DriverApp). I combine deep mobile platform fundamentals across Android, Flutter, and iOS with modern AI-agentic developer environments (Claude Code & Codex across CLI & desktop, Jira/GitLab MCPs, branch-isolated task planning, autonomous CI/CD pipelines, and Android CLI simulator testing) for high-velocity, production-grade delivery.",
   socialLinks: {
     github: "https://github.com/vijaymakwana",
-    linkedin: "https://www.linkedin.com/in/vijay-makwana1511",
+    linkedin: "https://linkedin.com/in/vijay-makwana1511",
     stackoverflow: "https://stackoverflow.com/users/5746245/vijay-makwana",
     email: "mailto:makwanavijay153@gmail.com",
   },
@@ -59,17 +66,55 @@ export const PERSONAL_INFO = {
 export const QUICK_STATS = [
   { value: "10+", label: "Years Experience" },
   { value: "10M+", label: "Consumer Installs" },
-  { value: "25+", label: "Apps Delivered" },
-  { value: "4", label: "Companies" },
+  { value: "99.8%", label: "Crash-Free Rate" },
+  { value: "Android • Flutter • iOS", label: "Multi-Platform" },
+];
+
+export const MOBILE_PLATFORM_EXPERIENCE: PlatformExperienceItem[] = [
+  {
+    title: "Android",
+    description:
+      "10+ years of production Android application development across consumer, enterprise and device-integrated applications.",
+  },
+  {
+    title: "Flutter",
+    description:
+      "Production cross-platform application development using Flutter and Dart, including state management, performance optimization and platform integration.",
+  },
+  {
+    title: "iOS",
+    description:
+      "Developed and published Flutter applications for iOS, including integration of native iOS functionality where Flutter platform capabilities required native implementation.",
+  },
+  {
+    title: "MethodChannel",
+    description:
+      "Implemented Dart-to-native bridges for platform-specific features and integrated native iOS code with Flutter applications.",
+  },
+  {
+    title: "Application Release",
+    description:
+      "Experience across mobile release workflows for Google Play and Apple App Store.",
+  },
+  {
+    title: "CI/CD",
+    description:
+      "Automated mobile validation, linting, testing, build and distribution flows through GitLab CI/CD and Firebase App Distribution.",
+  },
+  {
+    title: "Production Engineering",
+    description:
+      "Debugging, performance optimization, crash/reliability improvements, device integration and production issue resolution.",
+  },
 ];
 
 export const FEATURED_PROJECTS: ProjectItem[] = [
   {
     id: "abhibus-driverapp",
-    title: "AbhiBus DriverApp",
-    tagline: "Enterprise Offline-First Platform on EPOS Smart Hardware",
+    title: "Abhibus - Ixigo DriverApp",
+    tagline: "Enterprise Offline-First Mobility Platform on EPOS Smart Hardware",
     description:
-      "A private enterprise mobility platform built for intercity bus operators and drivers, deployed on EPOS handheld smart terminals. Operates through zero-connectivity highway corridors with built-in thermal printer ticket issuance, NFC/EMV Tap-to-Pay card payments, UPI integration, and cryptographic transaction durability.",
+      "A private enterprise mobility platform built for Abhibus - Ixigo (ixigo Group) bus operators and drivers, deployed on EPOS handheld smart terminals. Operates through zero-connectivity highway corridors with built-in thermal printer ticket issuance, NFC/EMV Tap-to-Pay card payments, dynamic UPI integration, and cryptographic transaction durability.",
     platform: "EPOS / Enterprise",
     isPrivateEnterprise: true,
     deploymentTarget: "EPOS Enterprise Store",
@@ -140,6 +185,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
       "Dart Isolates",
       "CustomPainter Canvas",
       "Native Method Channels",
+      "iOS Native Integration",
     ],
     highlights: [
       "Reduced CPU image processing latency by 40% using background Dart Isolates for matrix transformations.",
@@ -219,38 +265,42 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
 export const EXPERIENCES: ExperienceItem[] = [
   {
     id: "abhibus",
-    company: "AbhiBus",
+    company: "Abhibus - Ixigo",
     role: "Senior Software Engineer II (Mobile)",
     period: "Jan 2026 – Present",
     location: "Hyderabad, India",
     companyUrl: "https://www.abhibus.com/",
     current: true,
     highlights: [
-      "Architected and developed a modular Android application for intercity bus operators and drivers using **Kotlin, Jetpack Compose, MVI, and Hilt** (automated unit tests).",
-      "Targeted and deployed to **EPOS handheld smart terminals**, integrating built-in thermal printer SDK, NFC/EMV Tap-to-Pay card payments, dynamic UPI, and cash collection.",
-      "Designed an **offline-first trip execution engine** with Room and WorkManager for zero-connectivity highway corridors with ordered replay and **AES-GCM/RSA cryptographic durability**.",
-      "Employed **AI agentic workflows (Claude Code & Codex CLI/Desktop)**: decomposed features into modular subtasks, planned and reviewed implementation specs, and executed in branch-isolated environments.",
-      "Built **autonomous GitLab CI/CD pipelines** (test matrix, coverage, lints, release builds, **Firebase App Distribution**) and **Android CLI simulator testing** with **Jira & GitLab MCPs**.",
+      "Architected and developed a modular Android application for bus operators and drivers using **Kotlin, Jetpack Compose, MVI and Hilt**, with automated unit testing.",
+      "Developed mobile workflows for **EPOS handheld smart terminals**, integrating **thermal printer SDKs, NFC/EMV Tap-to-Pay, Dynamic UPI** and cash collection.",
+      "Designed and implemented an **offline-first trip execution engine** using **Room and WorkManager** for zero-connectivity highway environments, with ordered replay and durable synchronization.",
+      "Implemented secure offline data durability using **AES-GCM/RSA cryptographic mechanisms**.",
+      "Built automated **GitLab CI/CD flows** covering test execution, coverage reporting, linting, release builds and **Firebase App Distribution**.",
+      "Implemented **Android CLI simulator testing** to automate and standardize mobile validation workflows.",
+      "Designed and applied **AI-agentic engineering workflows using Claude Code and Codex**, including feature decomposition into modular subtasks, implementation planning, specification review and branch-isolated execution.",
+      "Integrated **Jira MCP and GitLab MCP** workflows into development processes to automate task context retrieval, implementation workflows and engineering operations.",
+      "Established **automated engineering flows** that connect planning, implementation, validation and release activities, reducing repetitive manual development operations.",
     ],
     technologies: [
       "Kotlin",
       "Jetpack Compose",
       "MVI",
-      "Claude Code (CLI & Desktop)",
-      "Codex (CLI & Desktop)",
-      "Jira & GitLab MCPs",
-      "GitLab CI/CD",
-      "Firebase App Distribution",
-      "Android CLI Simulator Testing",
+      "Hilt",
+      "Room",
+      "WorkManager",
+      "AES-GCM / RSA",
       "EPOS SDK",
       "Thermal Printer SDK",
-      "Room (AES-GCM)",
-      "WorkManager",
-      "MQTT",
-      "Firestore",
-      "Hilt",
-      "Turbine",
-      "Sentry",
+      "Tap-to-Pay (NFC/EMV)",
+      "Dynamic UPI",
+      "Claude Code",
+      "Codex",
+      "Jira MCP",
+      "GitLab MCP",
+      "GitLab CI/CD",
+      "Firebase App Distribution",
+      "Android CLI Simulator",
     ],
   },
   {
@@ -261,22 +311,32 @@ export const EXPERIENCES: ExperienceItem[] = [
     location: "Mumbai, India",
     companyUrl: "https://www.fynd.com/",
     highlights: [
-      "Architected and developed the **[Tira beauty app](https://play.google.com/store/apps/details?id=com.ril.tira&hl=en-IN)** from scratch (**10M+ downloads**, **99.8% crash-free rate**) using Kotlin, MVVM, Dagger 2, Juspay SDK, and ModiFace AR Virtual Try-On.",
-      "Built and shipped **[PixelBin](https://play.google.com/store/apps/details?id=io.pixelbin.app)** (AI photo editor) using **Flutter, BLoC, and Dart Isolates**—reducing CPU image processing latency by **40%** (<16ms frame times).",
-      "Modernized **[Fynd Store OS](https://play.google.com/store/apps/details?id=com.fynd.pos&hl=en-IN)** retail platform using **Jetpack Compose & multi-module architecture**, boosting rendering performance by **~25%** across tablet and mobile.",
-      "Integrated Fynd Development Kit (FDK) into **[GoFynd](https://play.google.com/store/apps/details?id=co.go.fynd&hl=en-IN)** (**10M+ user retail ecosystem**), powering live catalog sync, cart persistence, and checkout.",
+      "Architected and developed **[Tira](https://www.tirabeauty.com/)** from scratch, delivering a production consumer application with **10M+ downloads** and a **99.8% crash-free rate**.",
+      "Developed Tira using **Kotlin, MVVM and Dagger 2**, integrating the **Juspay SDK** for payment functionality and **ModiFace AR Virtual Try-On**.",
+      "Built and shipped **[PixelBin](https://play.google.com/store/apps/details?id=io.pixelbin.app)**, a cross-platform Flutter application using **BLoC and Dart Isolates**, reducing CPU image-processing latency by approximately **40%** while maintaining **<16 ms** frame times.",
+      "Developed and published **Flutter applications for Android and iOS**, owning cross-platform implementation, platform integration, debugging and release activities.",
+      "Implemented **Flutter MethodChannel integrations** to bridge Dart code with platform-specific native functionality, including writing and integrating **native iOS code** where required.",
+      "Worked across the complete **Flutter application lifecycle**, including feature implementation, native platform integration, testing, release preparation and production support.",
+      "Modernized **[Fynd Store OS](https://play.google.com/store/apps/details?id=com.fynd.pos&hl=en-IN)** using **Jetpack Compose and multi-module architecture**, improving rendering performance by approximately **25%** across tablet and mobile.",
+      "Integrated the **Fynd Development Kit (FDK)** into **[GoFynd](https://play.google.com/store/apps/details?id=co.go.fynd&hl=en-IN)**, enabling live catalog synchronization, cart persistence and checkout functionality.",
+      "Worked on production mobile systems involving API integrations, payments, platform capabilities, performance optimization and reliability at consumer scale.",
     ],
     technologies: [
       "Kotlin",
-      "Jetpack Compose",
-      "Flutter",
       "Dart",
+      "Flutter",
+      "iOS Native Integration",
+      "MethodChannel",
+      "Jetpack Compose",
       "BLoC",
-      "Isolates",
-      "Dagger 2 / Hilt",
+      "Dart Isolates",
+      "MVVM",
       "Clean Architecture",
+      "Dagger 2 / Hilt",
       "Juspay SDK",
       "ModiFace AR",
+      "FDK",
+      "App Store & Play Store Release",
     ],
   },
   {
@@ -284,12 +344,14 @@ export const EXPERIENCES: ExperienceItem[] = [
     company: "Recro / Recrosoft",
     role: "Senior Android Engineer",
     period: "Aug 2020 – Mar 2021",
-    location: "Bangalore, India",
+    location: "Bengaluru, India",
     companyUrl: "https://recro.io/",
     highlights: [
-      "Implemented Chat and Appointment modules for **[DealerSocket CRM](https://play.google.com/store/apps/details?id=com.dealersocket.crm&hl=en-IN)** using Kotlin, MVVM, and Coroutines, supporting **10,000+ daily active users**.",
-      "Built Udaan's Checklist Management application using Kotlin, Jetpack Compose, and Algolia search indexing.",
-      "Authored comprehensive unit and instrumentation test suites with **JUnit, Koin, and Mockito** achieving high regression confidence.",
+      "Implemented Chat and Appointment modules for **[DealerSocket CRM](https://play.google.com/store/apps/details?id=com.dealersocket.crm&hl=en-IN)** using **Kotlin, MVVM and Coroutines**, supporting **10,000+ daily active users**.",
+      "Built Udaan's Checklist Management application using **Kotlin, Jetpack Compose and Algolia search**.",
+      "Developed production mobile features while focusing on maintainability, stability and application-level performance.",
+      "Authored unit and instrumentation test suites using **JUnit, Koin and Mockito**, improving regression coverage and release confidence.",
+      "Investigated and resolved application issues across functionality and device environments as part of production development and maintenance.",
     ],
     technologies: [
       "Kotlin",
@@ -300,6 +362,7 @@ export const EXPERIENCES: ExperienceItem[] = [
       "MVVM",
       "JUnit",
       "Mockito",
+      "Algolia Search",
     ],
   },
   {
@@ -310,88 +373,134 @@ export const EXPERIENCES: ExperienceItem[] = [
     location: "Ahmedabad, India",
     companyUrl: "https://www.inexture.com/",
     highlights: [
-      "Developed multiple production Android applications including Helpr, GTPL Buzz, Peoplenect, and ProTeen with offline Room caching, Retrofit networking, Google Maps clustering, and ExoPlayer streaming.",
-      "Engineered robust local caching, Retrofit API networking, Google Maps clustering, and ExoPlayer streaming.",
+      "Developed and maintained multiple production Android applications, including Helpr, GTPL Buzz, Peoplenect and ProTeen.",
+      "Implemented offline data caching using **Room** and network integration using **Retrofit**.",
+      "Developed location-based functionality using **Google Maps**, including map clustering and mobile location workflows.",
+      "Integrated **ExoPlayer** for video streaming and media playback functionality.",
+      "Worked across multiple production codebases and client requirements, contributing to feature development, debugging, maintenance and release delivery.",
     ],
     technologies: [
       "Android SDK",
-      "Java & Kotlin",
-      "Retrofit",
+      "Java",
+      "Kotlin",
       "Room",
+      "Retrofit",
       "Google Maps Clustering",
       "ExoPlayer",
       "MVVM",
+      "REST APIs",
     ],
   },
 ];
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
-    category: "Languages & Mobile Platforms",
-    skills: ["Kotlin", "Dart", "Java", "TypeScript", "Android SDK", "Flutter SDK"],
+    category: "Mobile Platforms",
+    skills: [
+      "Android",
+      "Flutter",
+      "iOS",
+      "Cross-Platform Mobile Development",
+      "Android SDK",
+      "Flutter SDK",
+    ],
   },
   {
-    category: "Android & UI Development",
+    category: "Languages",
+    skills: ["Kotlin", "Dart", "Java", "TypeScript", "JavaScript"],
+  },
+  {
+    category: "Android & UI",
     skills: [
       "Jetpack Compose",
-      "Coroutines & Flow",
-      "StateFlow / SharedFlow",
-      "Room Database",
+      "Coroutines",
+      "Flow",
+      "StateFlow",
+      "Room",
       "WorkManager",
       "CameraX",
       "ML Kit",
     ],
   },
   {
-    category: "Architecture & Systems",
+    category: "Flutter & Native Integration",
     skills: [
-      "MVI Architecture",
+      "BLoC",
+      "Dart Isolates",
+      "MethodChannel",
+      "Native Platform Integration",
+      "Android/iOS Build & Release",
+    ],
+  },
+  {
+    category: "Architecture",
+    skills: [
+      "MVVM",
+      "MVI",
       "Clean Architecture",
       "Modular Architecture",
       "Offline-First Systems",
+      "SOLID",
       "Hilt / Dagger 2",
-      "SOLID Principles",
     ],
   },
   {
-    category: "AI Agentic Workflows",
+    category: "API & Data",
     skills: [
-      "Claude Code (CLI & Desktop)",
-      "Codex (CLI & Desktop)",
-      "Jira MCP & GitLab MCP",
-      "Subtask Decomposition & Plan Review",
-      "Branch-Isolated Execution",
-      "Android CLI Simulator Skills",
+      "REST APIs",
+      "JSON",
+      "Retrofit",
+      "Local Data Persistence",
+      "Offline Caching",
     ],
   },
   {
-    category: "DevOps & Autonomous CI/CD",
+    category: "AI-Agentic Engineering",
     skills: [
-      "Autonomous GitLab CI/CD",
-      "Firebase App Distribution",
+      "Claude Code",
+      "Codex",
+      "Jira MCP",
+      "GitLab MCP",
+      "Task Decomposition",
+      "Branch Isolation",
+      "Automated Development Workflows",
+      "Automated CI/CD Flows",
+    ],
+  },
+  {
+    category: "CI/CD & Release",
+    skills: [
+      "Git",
+      "GitLab CI/CD",
       "Automated Release Builds",
-      "Linter & Static Analysis Gates",
-      "Code Coverage Reporting",
+      "Firebase App Distribution",
+      "Google Play Release",
+      "Apple App Store Release",
     ],
   },
   {
-    category: "EPOS Hardware & Payments",
+    category: "Payments & Device Integration",
     skills: [
-      "EPOS Devices & Smart Terminals",
+      "Juspay SDK",
+      "NFC/EMV",
+      "Tap-to-Pay",
+      "UPI",
+      "Dynamic QR",
+      "EPOS Devices",
       "Thermal Printer SDK",
-      "Tap-to-Pay / NFC / EMV",
-      "UPI & Dynamic QR",
     ],
   },
   {
-    category: "Testing & Quality Assurance",
+    category: "Testing & Quality",
     skills: [
-      "Automated Unit Tests",
-      "Turbine (Flow Testing)",
+      "Unit Testing",
+      "Instrumentation Testing",
+      "JUnit",
+      "Mockito",
+      "Turbine",
       "Robolectric",
       "MockWebServer",
-      "Android CLI Simulator Testing",
-      "Sentry & Crashlytics",
+      "Android CLI Simulator",
     ],
   },
 ];

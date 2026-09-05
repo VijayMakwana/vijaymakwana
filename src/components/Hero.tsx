@@ -68,7 +68,7 @@ export function Hero({ onOpenResume }: HeroProps) {
               </div>
 
               <p className="text-sm sm:text-base font-normal text-zinc-700 dark:text-zinc-300">
-                {PERSONAL_INFO.title}
+                {PERSONAL_INFO.title} <span className="text-zinc-400 dark:text-zinc-600">•</span> Android • Flutter • iOS
               </p>
 
               {/* Badges */}
@@ -111,7 +111,7 @@ export function Hero({ onOpenResume }: HeroProps) {
         <div className="pt-8 pb-8 space-y-4 text-zinc-900 dark:text-zinc-100 text-sm sm:text-base font-normal leading-relaxed">
           {/* Core Hook */}
           <p className="text-base sm:text-lg font-medium text-zinc-950 dark:text-zinc-50 leading-snug">
-            Building high-scale, offline-first Android platforms and cross-platform Flutter applications reaching{" "}
+            Building high-scale, offline-first Android platforms, enterprise smart hardware systems, and cross-platform Flutter applications reaching{" "}
             <span className="font-semibold text-zinc-950 dark:text-white underline decoration-blue-500/50 decoration-2 underline-offset-4">
               10M+ downloads
             </span>
@@ -119,20 +119,20 @@ export function Hero({ onOpenResume }: HeroProps) {
           </p>
 
           <p className="text-zinc-800 dark:text-zinc-200">
-            Currently at <strong className="font-semibold text-zinc-950 dark:text-white">AbhiBus</strong>, leading mobile architecture for an enterprise DriverApp deployed directly on <strong className="font-semibold text-zinc-950 dark:text-white">EPOS smart devices</strong>. The system operates as an offline-first distributed engine supporting ticket sales, built-in thermal receipt printing, Tap-to-Pay EMV/UPI payments, and AES-GCM/RSA data security across zero-connectivity highway corridors.
+            Currently at <strong className="font-semibold text-zinc-950 dark:text-white">Abhibus - Ixigo</strong> (ixigo Group), architecting a modular enterprise DriverApp deployed directly on <strong className="font-semibold text-zinc-950 dark:text-white">EPOS smart terminals</strong>. The platform operates as an offline-first distributed engine supporting ticket sales, built-in thermal receipt printing, Tap-to-Pay EMV/UPI payments, and AES-GCM/RSA data security across zero-connectivity highway corridors.
           </p>
 
           <p className="text-zinc-800 dark:text-zinc-200">
-            Previously at <strong className="font-semibold text-zinc-950 dark:text-white">Jio-Fynd</strong>, architected Reliance Retail&apos;s flagship Tira beauty shopping app (
+            Previously at <strong className="font-semibold text-zinc-950 dark:text-white">Fynd (Jio-Fynd)</strong>, architected Reliance Retail&apos;s flagship Tira beauty shopping app (
             <span className="font-semibold text-zinc-950 dark:text-white">10M+ downloads</span>,{" "}
             <span className="font-semibold text-zinc-950 dark:text-white">99.8% crash-free</span>
-            ), built PixelBin (an AI photo editor with Flutter Isolates & Custom Canvas achieving{" "}
+            ), built & published PixelBin (a high-performance Flutter photo editor for Android & iOS with Dart Isolates and native MethodChannel integration including iOS code, achieving{" "}
             <span className="font-semibold text-blue-700 dark:text-blue-400">40% latency reduction</span>
             ), and modernized Fynd Store OS with Jetpack Compose.
           </p>
 
           <p className="text-zinc-800 dark:text-zinc-200">
-            I actively integrate <strong className="font-semibold text-zinc-950 dark:text-white">AI agentic engineering</strong> into production workflows—leveraging <strong className="font-semibold text-zinc-950 dark:text-white">Claude Code & Codex</strong> across CLI and desktop environments. I divide complex features into granular subtasks, plan and review implementation architectures, and execute within branch-isolated Git environments. My workflows utilize <strong className="font-semibold text-zinc-950 dark:text-white">Jira & GitLab MCPs</strong> for automated issue tracking and MR reviews, fully autonomous GitLab CI/CD pipelines (test matrices, coverage, lint gates, release builds, and Firebase App Distribution), and Android CLI simulator test automation.
+            I actively integrate <strong className="font-semibold text-zinc-950 dark:text-white">AI-agentic engineering</strong> into production workflows—leveraging <strong className="font-semibold text-zinc-950 dark:text-white">Claude Code & Codex</strong> across CLI and desktop environments. I divide complex features into modular subtasks, plan and review implementation specifications, and execute within branch-isolated Git environments. My workflows connect <strong className="font-semibold text-zinc-950 dark:text-white">Jira & GitLab MCPs</strong> for automated context retrieval, fully automated GitLab CI/CD pipelines (test matrix, coverage reporting, lint gates, release builds, and Firebase App Distribution), and Android CLI simulator testing.
           </p>
         </div>
 

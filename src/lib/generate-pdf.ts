@@ -119,15 +119,24 @@ export function generateResumePDF() {
   });
 
   const pageWidth = 210;
+  const pageHeight = 297;
   const leftMargin = 13;
   const rightMargin = 13;
-  const topMargin = 10;
+  const topMargin = 11;
+  const bottomLimit = 282;
   const contentWidth = pageWidth - leftMargin - rightMargin; // 184mm
 
   // Vibrant medium blue for links
   const linkColor = { r: 10, g: 88, b: 202 };
 
   let y = topMargin;
+
+  function ensureSpace(needed: number) {
+    if (y + needed > bottomLimit) {
+      doc.addPage();
+      y = topMargin;
+    }
+  }
 
   // Render Rich Text Paragraph with automatic line wrapping, bolding, and clickable links
   function renderRichLine(
@@ -204,6 +213,11 @@ export function generateResumePDF() {
 
     // Draw lines with native continuous text glyph runs
     for (let i = 0; i < mergedLines.length; i++) {
+      if (y + lineSpacing > bottomLimit) {
+        doc.addPage();
+        y = topMargin;
+      }
+
       let curX = startX;
       for (const seg of mergedLines[i]) {
         doc.setFont("times", seg.isBold ? "bold" : "normal");
@@ -232,39 +246,55 @@ export function generateResumePDF() {
 
   // Consistent Section Header with Divider
   function drawSectionHeader(title: string) {
-    y += 3.2;
+    ensureSpace(14);
+    y += 2.8;
     doc.setFont("times", "bold");
-    doc.setFontSize(11.8);
+    doc.setFontSize(11.5);
     doc.setTextColor(0, 0, 0);
     doc.text(title.toUpperCase(), leftMargin, y);
-    y += 1.3;
+    y += 1.2;
 
     doc.setDrawColor(30, 30, 30);
     doc.setLineWidth(0.45);
     doc.line(leftMargin, y, leftMargin + contentWidth, y);
-    y += 3.4;
+    y += 3.2;
   }
 
-  // ==========================================
-  // 1. HEADER (+1pt scale)
-  // ==========================================
-  doc.setFont("times", "bold");
-  doc.setFontSize(23);
-  doc.setTextColor(0, 0, 0);
-  doc.text(PERSONAL_INFO.name, pageWidth / 2, y, { align: "center" });
-  y += 5.8;
+  // Helper for 2-row job header
+  function drawJobHeader(
+    company: string,
+    companyUrl: string | undefined,
+    role: string,
+    location: string,
+    period: string
+  ) {
+    ensureSpace(16);
+    // Line 1: Company (Left) | Location (Right)
+    doc.setFont("times", "bold");
+    doc.setFontSize(10.8);
+    doc.setTextColor(0, 0, 0);
 
-  // Subtitle
-  doc.setFont("times", "bold");
-  doc.setFontSize(10.8);
-  doc.setTextColor(40, 40, 40);
-  doc.text(
-    "Senior Mobile Engineer | Android • Kotlin • Jetpack Compose • Flutter • AI Agentic Engineering",
-    pageWidth / 2,
-    y,
-    { align: "center" }
-  );
-  y += 4.8;
+    if (companyUrl) {
+      doc.setTextColor(linkColor.r, linkColor.g, linkColor.b);
+      doc.text(company, leftMargin, y);
+      const cW = doc.getTextWidth(company);
+      doc.link(leftMargin, y - 3.5, cW, 4.2, { url: companyUrl });
+    } else {
+      doc.text(company, leftMargin, y);
+    }
+
+    doc.setTextColor(0, 0, 0);
+    doc.text(location, leftMargin + contentWidth, y, { align: "right" });
+    y += 4.0;
+
+    // Line 2: Role (Left, Italic) | Period (Right, Italic)
+    doc.setFont("times", "italic");
+    doc.setFontSize(10.0);
+    doc.setTextColor(30, 30, 30);
+    doc.text(role, leftMargin, y);
+    doc.text(period, leftMargin + contentWidth, y, { align: "right" });
+    y += 3.6;
+  }
 
   // Helper to render a centered line of styled text segments
   function renderCenteredSegments(
@@ -300,10 +330,31 @@ export function generateResumePDF() {
     }
   }
 
+  // ==========================================
+  // 1. HEADER
+  // ==========================================
+  doc.setFont("times", "bold");
+  doc.setFontSize(22);
+  doc.setTextColor(0, 0, 0);
+  doc.text(PERSONAL_INFO.name, pageWidth / 2, y, { align: "center" });
+  y += 5.5;
+
+  // Subtitle
+  doc.setFont("times", "bold");
+  doc.setFontSize(10.5);
+  doc.setTextColor(40, 40, 40);
+  doc.text(
+    "Senior Mobile Engineer | Android • Flutter • iOS • Kotlin • Dart • TypeScript",
+    pageWidth / 2,
+    y,
+    { align: "center" }
+  );
+  y += 4.5;
+
   // Contact Row 1: Phone, Email, Portfolio
   renderCenteredSegments(
     [
-      { text: "Phone: +91 76008 47698  |  Email: " },
+      { text: "India  |  Phone: +91 76008 47698  |  Email: " },
       {
         text: "makwanavijay153@gmail.com",
         isLink: true,
@@ -316,11 +367,11 @@ export function generateResumePDF() {
         url: "https://vijaymakwana.vercel.app",
       },
     ],
-    10.0
+    9.5
   );
-  y += 4.2;
+  y += 4.0;
 
-  // Contact Row 2: LinkedIn, GitHub, Location
+  // Contact Row 2: LinkedIn, GitHub
   renderCenteredSegments(
     [
       { text: "LinkedIn: " },
@@ -335,109 +386,85 @@ export function generateResumePDF() {
         isLink: true,
         url: PERSONAL_INFO.socialLinks.github,
       },
-      { text: "  |  India" },
     ],
-    10.0
+    9.5
   );
-  y += 4.5;
+  y += 4.0;
 
   // ==========================================
-  // 2. PROFESSIONAL SUMMARY (+1pt scale: 9.8pt)
+  // 2. PROFESSIONAL SUMMARY
   // ==========================================
   drawSectionHeader("Professional Summary");
 
   const summaryText =
-    "Senior Mobile Engineer with **10+ years** of experience architecting high-scale Android applications, cross-platform Flutter products, and AI agentic developer workflows. Specialized in **Jetpack Compose**, modular architecture, offline-first distributed systems, and enterprise POS hardware integration. Designed and delivered mission-critical apps ranging from consumer platforms with **10M+ downloads** (**[Tira](https://www.tirabeauty.com/)**, **[GoFynd](https://play.google.com/store/apps/details?id=co.go.fynd&hl=en-IN)**) to offline-first distributed systems on **EPOS** smart devices across zero-connectivity highways (**AbhiBus DriverApp**). Combines deep mobile platform fundamentals with modern AI agentic developer environments (**Claude Code & Codex** across CLI & desktop, **Jira & GitLab MCPs**, branch-isolated task planning, autonomous CI/CD pipelines, and Android CLI simulator testing).";
+    "Senior Mobile Engineer with **10+ years** of experience building, shipping and maintaining production mobile applications across **Android, Flutter and iOS**. Strong background in **Kotlin, Dart, Flutter and TypeScript**, with hands-on experience in scalable mobile architecture, REST/API integration, automated testing, CI/CD, offline-first systems, payments, native platform integrations and production support. Delivered consumer applications at **10M+ download scale** with a **99.8% crash-free rate**, and developed and published Flutter applications for both Android and iOS. Experienced in integrating native platform capabilities through **Flutter MethodChannel, including native iOS code**, and in building **AI-agentic engineering workflows** and automated development/release flows using **Claude Code, Codex** and engineering-tool integrations.";
 
-  renderRichLine(summaryText, leftMargin, contentWidth, 9.8, 4.1);
+  renderRichLine(summaryText, leftMargin, contentWidth, 9.4, 3.9);
   y += 1.0;
 
   // ==========================================
-  // 3. SKILLS & TECH STACK (+1pt scale: 9.6pt)
+  // 3. TECHNICAL SKILLS
   // ==========================================
-  drawSectionHeader("Skills & Tech Stack");
+  drawSectionHeader("Technical Skills");
 
   const skillEntries = [
     {
-      label: "Languages & Mobile Platforms",
-      skills: "**Kotlin**, **Dart**, **Java**, TypeScript, JavaScript, **Android SDK**, **Flutter SDK**",
+      label: "Mobile",
+      skills: "**Android**, **Flutter**, **iOS**, Cross-Platform Mobile Development, Android SDK, Flutter SDK",
     },
     {
-      label: "Android & UI Development",
-      skills: "**Jetpack Compose**, Coroutines & Flow, StateFlow, Room Database, WorkManager, CameraX, ML Kit",
+      label: "Languages",
+      skills: "**Kotlin**, **Dart**, **Java**, **TypeScript**, JavaScript",
     },
     {
-      label: "Architecture & Systems",
-      skills: "**MVI Architecture**, **Clean Architecture**, Modular Architecture, **Offline-First Systems**, Hilt / Dagger 2, SOLID Principles",
+      label: "Android & UI",
+      skills: "**Jetpack Compose**, Coroutines, Flow, StateFlow, Room, WorkManager, CameraX, ML Kit",
     },
     {
-      label: "AI Agentic Workflows",
-      skills: "**Claude Code (CLI & Desktop)**, **Codex (CLI & Desktop)**, **Jira MCP & GitLab MCP**, Subtask Decomposition, Branch Isolation",
+      label: "Flutter & Native Integration",
+      skills: "**BLoC**, **Dart Isolates**, **MethodChannel**, Native Platform Integration, Android/iOS Build & Release",
     },
     {
-      label: "Autonomous CI/CD & DevOps",
-      skills: "**Autonomous GitLab CI/CD**, **Firebase App Distribution**, Automated Release Builds, Lint Gates, Code Coverage Reporting",
+      label: "Architecture",
+      skills: "**MVVM**, **MVI**, **Clean Architecture**, Modular Architecture, **Offline-First Systems**, SOLID, Hilt / Dagger 2",
     },
     {
-      label: "EPOS Hardware & Payments",
-      skills: "**EPOS Devices & Smart Terminals**, Thermal Printer SDK, Tap-to-Pay / NFC / EMV, UPI & Dynamic QR",
+      label: "API & Data",
+      skills: "**REST APIs**, JSON, Retrofit, Local Data Persistence, Offline Caching",
     },
     {
-      label: "Testing & Quality Assurance",
-      skills: "**Automated Unit Tests**, **Turbine (Flow Testing)**, Robolectric, MockWebServer, **Android CLI Simulator Testing**, Sentry",
+      label: "Testing & Quality",
+      skills: "**Unit Testing**, Instrumentation Testing, **JUnit**, Mockito, Turbine, Robolectric, MockWebServer",
+    },
+    {
+      label: "CI/CD & Release",
+      skills: "**Git**, **GitLab CI/CD**, Automated Release Builds, Firebase App Distribution, **Google Play Release**, **Apple App Store Release**",
+    },
+    {
+      label: "Payments & Device Integration",
+      skills: "**Juspay SDK**, NFC/EMV, Tap-to-Pay, UPI, Dynamic QR, **EPOS Devices**, Thermal Printer SDK",
+    },
+    {
+      label: "AI-Agentic Engineering",
+      skills: "**Claude Code**, **Codex**, **Jira MCP**, **GitLab MCP**, Task Decomposition, Branch Isolation, Automated Development & CI/CD Flows",
     },
   ];
 
   for (const entry of skillEntries) {
     const fullLine = `**${entry.label}:** ${entry.skills}`;
-    renderRichLine(fullLine, leftMargin, contentWidth, 9.3, 3.8);
+    renderRichLine(fullLine, leftMargin, contentWidth, 9.0, 3.6);
   }
 
-  y += 1.4;
+  y += 1.0;
 
   // ==========================================
-  // 4. WORK EXPERIENCE (+1pt scale)
+  // 4. WORK EXPERIENCE
   // ==========================================
-  drawSectionHeader("Work Experience");
+  drawSectionHeader("Professional Experience");
 
-  // Helper for 2-row job header
-  function drawJobHeader(
-    company: string,
-    companyUrl: string | undefined,
-    role: string,
-    location: string,
-    period: string
-  ) {
-    // Line 1: Company (Left) | Location (Right)
-    doc.setFont("times", "bold");
-    doc.setFontSize(11.0);
-    doc.setTextColor(0, 0, 0);
-
-    if (companyUrl) {
-      doc.setTextColor(linkColor.r, linkColor.g, linkColor.b);
-      doc.text(company, leftMargin, y);
-      const cW = doc.getTextWidth(company);
-      doc.link(leftMargin, y - 3.5, cW, 4.2, { url: companyUrl });
-    } else {
-      doc.text(company, leftMargin, y);
-    }
-
-    doc.setTextColor(0, 0, 0);
-    doc.text(location, leftMargin + contentWidth, y, { align: "right" });
-    y += 4.2;
-
-    // Line 2: Role (Left, Italic) | Period (Right, Italic)
-    doc.setFont("times", "italic");
-    doc.setFontSize(10.2);
-    doc.setTextColor(30, 30, 30);
-    doc.text(role, leftMargin, y);
-    doc.text(period, leftMargin + contentWidth, y, { align: "right" });
-    y += 3.8;
-  }
-
-  // --- 1. AbhiBus ---
+  // --- 1. Abhibus - Ixigo ---
   drawJobHeader(
-    "AbhiBus",
+    "Abhibus - Ixigo",
     "https://www.abhibus.com/",
     "Senior Software Engineer II (Mobile)",
     "Hyderabad, India",
@@ -445,25 +472,30 @@ export function generateResumePDF() {
   );
 
   const abhibusBullets = [
-    "Architected and developed a modular Android application for intercity bus operators and drivers using **Kotlin, Jetpack Compose, MVI, and Hilt** (automated unit tests).",
-    "Targeted and deployed to **EPOS handheld smart terminals**, integrating built-in thermal printer SDK, NFC/EMV Tap-to-Pay card payments, dynamic UPI, and cash collection.",
-    "Designed an **offline-first trip execution engine** with Room and WorkManager for zero-connectivity highway corridors with ordered replay and **AES-GCM/RSA cryptographic durability**.",
-    "Employed **AI agentic workflows (Claude Code & Codex CLI/Desktop)**: decomposed features into modular subtasks, planned and reviewed implementation specs, and executed in branch-isolated environments.",
-    "Built **autonomous GitLab CI/CD pipelines** (test matrix, coverage, lints, release builds, **Firebase App Distribution**) and **Android CLI simulator testing** with **Jira & GitLab MCPs**.",
+    "Architected and developed a modular Android application for bus operators and drivers using **Kotlin, Jetpack Compose, MVI and Hilt**, with automated unit testing.",
+    "Developed mobile workflows for **EPOS handheld smart terminals**, integrating thermal printer SDKs, NFC/EMV Tap-to-Pay, Dynamic UPI and cash collection.",
+    "Designed and implemented an **offline-first trip execution engine** using Room and WorkManager for zero-connectivity highway environments, with ordered replay and durable synchronization.",
+    "Implemented secure offline data durability using **AES-GCM/RSA cryptographic mechanisms**.",
+    "Built automated **GitLab CI/CD flows** covering test execution, coverage reporting, linting, release builds and **Firebase App Distribution**.",
+    "Implemented **Android CLI simulator testing** to automate and standardize mobile validation workflows.",
+    "Designed and applied **AI-agentic engineering workflows using Claude Code and Codex**, including feature decomposition into modular subtasks, implementation planning, specification review and branch-isolated execution.",
+    "Integrated **Jira MCP and GitLab MCP** workflows into development processes to automate task context retrieval, implementation workflows and engineering operations.",
+    "Established automated engineering flows that connect planning, implementation, validation and release activities, reducing repetitive manual development operations.",
   ];
 
   for (const b of abhibusBullets) {
+    ensureSpace(7);
     doc.setFont("times", "bold");
-    doc.setFontSize(9.6);
+    doc.setFontSize(9.2);
     doc.setTextColor(50, 50, 50);
     doc.text("•", leftMargin + 2.0, y);
 
-    renderRichLine(b, leftMargin + 5.2, contentWidth - 5.2, 9.6, 3.8);
-    y += 0.4;
+    renderRichLine(b, leftMargin + 5.2, contentWidth - 5.2, 9.2, 3.6);
+    y += 0.3;
   }
-  y += 1.4;
+  y += 1.2;
 
-  // --- 2. Fynd ---
+  // --- 2. Fynd (Jio-Fynd) ---
   drawJobHeader(
     "Fynd (Jio-Fynd)",
     "https://www.fynd.com/",
@@ -473,24 +505,30 @@ export function generateResumePDF() {
   );
 
   const fyndBullets = [
-    "Architected and developed the **[Tira beauty app](https://play.google.com/store/apps/details?id=com.ril.tira&hl=en-IN)** from scratch (**10M+ downloads**, **99.8% crash-free rate**) using Kotlin, MVVM, Dagger 2, Juspay SDK, and ModiFace AR Virtual Try-On.",
-    "Built and shipped **[PixelBin](https://play.google.com/store/apps/details?id=io.pixelbin.app)** (AI photo editor) using **Flutter, BLoC, and Dart Isolates**—reducing CPU image processing latency by **40%** (<16ms frame times).",
-    "Modernized **[Fynd Store OS](https://play.google.com/store/apps/details?id=com.fynd.pos&hl=en-IN)** retail platform using **Jetpack Compose & multi-module architecture**, boosting rendering performance by **~25%** across tablet and mobile.",
-    "Integrated Fynd Development Kit (FDK) into **[GoFynd](https://play.google.com/store/apps/details?id=co.go.fynd&hl=en-IN)** (**10M+ user retail ecosystem**), powering live catalog sync, cart persistence, and checkout.",
+    "Architected and developed **[Tira](https://www.tirabeauty.com/)** from scratch, delivering a production consumer application with **10M+ downloads** and a **99.8% crash-free rate**.",
+    "Developed Tira using **Kotlin, MVVM and Dagger 2**, integrating the **Juspay SDK** for payment functionality and **ModiFace AR Virtual Try-On**.",
+    "Built and shipped **[PixelBin](https://play.google.com/store/apps/details?id=io.pixelbin.app)**, a cross-platform Flutter application using **BLoC and Dart Isolates**, reducing CPU image-processing latency by approximately **40%** while maintaining <16 ms frame times.",
+    "Developed and published **Flutter applications for Android and iOS**, owning cross-platform implementation, platform integration, debugging and release activities.",
+    "Implemented **Flutter MethodChannel integrations** to bridge Dart code with platform-specific native functionality, including writing and integrating **native iOS code** where required.",
+    "Worked across the complete Flutter application lifecycle, including feature implementation, native platform integration, testing, release preparation and production support.",
+    "Modernized **[Fynd Store OS](https://play.google.com/store/apps/details?id=com.fynd.pos&hl=en-IN)** using **Jetpack Compose and multi-module architecture**, improving rendering performance by approximately 25% across tablet and mobile.",
+    "Integrated the **Fynd Development Kit (FDK)** into **[GoFynd](https://play.google.com/store/apps/details?id=co.go.fynd&hl=en-IN)**, enabling live catalog synchronization, cart persistence and checkout functionality.",
+    "Worked on production mobile systems involving API integrations, payments, platform capabilities, performance optimization and reliability at consumer scale.",
   ];
 
   for (const b of fyndBullets) {
+    ensureSpace(7);
     doc.setFont("times", "bold");
-    doc.setFontSize(9.6);
+    doc.setFontSize(9.2);
     doc.setTextColor(50, 50, 50);
     doc.text("•", leftMargin + 2.0, y);
 
-    renderRichLine(b, leftMargin + 5.2, contentWidth - 5.2, 9.6, 3.8);
-    y += 0.4;
+    renderRichLine(b, leftMargin + 5.2, contentWidth - 5.2, 9.2, 3.6);
+    y += 0.3;
   }
-  y += 1.4;
+  y += 1.2;
 
-  // --- 3. Recro ---
+  // --- 3. Recro / Recrosoft ---
   drawJobHeader(
     "Recro / Recrosoft",
     "https://recro.io/",
@@ -500,23 +538,26 @@ export function generateResumePDF() {
   );
 
   const recroBullets = [
-    "Implemented Chat and Appointment modules for **[DealerSocket CRM](https://play.google.com/store/apps/details?id=com.dealersocket.crm&hl=en-IN)** using Kotlin, MVVM, and Coroutines, supporting **10,000+ daily active users**.",
-    "Built Udaan's Checklist Management application using Kotlin, Jetpack Compose, and Algolia search indexing.",
-    "Authored comprehensive unit and instrumentation test suites with **JUnit, Koin, and Mockito** achieving high regression confidence.",
+    "Implemented Chat and Appointment modules for **[DealerSocket CRM](https://play.google.com/store/apps/details?id=com.dealersocket.crm&hl=en-IN)** using **Kotlin, MVVM and Coroutines**, supporting **10,000+ daily active users**.",
+    "Built Udaan's Checklist Management application using **Kotlin, Jetpack Compose and Algolia search**.",
+    "Developed production mobile features while focusing on maintainability, stability and application-level performance.",
+    "Authored unit and instrumentation test suites using **JUnit, Koin and Mockito**, improving regression coverage and release confidence.",
+    "Investigated and resolved application issues across functionality and device environments as part of production development and maintenance.",
   ];
 
   for (const b of recroBullets) {
+    ensureSpace(7);
     doc.setFont("times", "bold");
-    doc.setFontSize(9.6);
+    doc.setFontSize(9.2);
     doc.setTextColor(50, 50, 50);
     doc.text("•", leftMargin + 2.0, y);
 
-    renderRichLine(b, leftMargin + 5.2, contentWidth - 5.2, 9.6, 3.8);
-    y += 0.4;
+    renderRichLine(b, leftMargin + 5.2, contentWidth - 5.2, 9.2, 3.6);
+    y += 0.3;
   }
-  y += 1.4;
+  y += 1.2;
 
-  // --- 4. Inexture ---
+  // --- 4. Inexture Solutions ---
   drawJobHeader(
     "Inexture Solutions",
     "https://www.inexture.com/",
@@ -526,47 +567,112 @@ export function generateResumePDF() {
   );
 
   const inextureBullets = [
-    "Developed multiple production Android applications including Helpr, GTPL Buzz, Peoplenect, and ProTeen with offline Room caching, Retrofit networking, Google Maps clustering, and ExoPlayer streaming.",
+    "Developed and maintained multiple production Android applications, including Helpr, GTPL Buzz, Peoplenect and ProTeen.",
+    "Implemented offline data caching using **Room** and network integration using **Retrofit**.",
+    "Developed location-based functionality using **Google Maps**, including map clustering and mobile location workflows.",
+    "Integrated **ExoPlayer** for video streaming and media playback functionality.",
+    "Worked across multiple production codebases and client requirements, contributing to feature development, debugging, maintenance and release delivery.",
   ];
 
   for (const b of inextureBullets) {
+    ensureSpace(7);
     doc.setFont("times", "bold");
-    doc.setFontSize(9.6);
+    doc.setFontSize(9.2);
     doc.setTextColor(50, 50, 50);
     doc.text("•", leftMargin + 2.0, y);
 
-    renderRichLine(b, leftMargin + 5.2, contentWidth - 5.2, 9.6, 3.8);
-    y += 0.4;
+    renderRichLine(b, leftMargin + 5.2, contentWidth - 5.2, 9.2, 3.6);
+    y += 0.3;
   }
-  y += 1.4;
+  y += 1.2;
 
   // ==========================================
-  // 5. EDUCATION (+1pt scale)
+  // 5. MOBILE PLATFORM & RELEASE EXPERIENCE
+  // ==========================================
+  drawSectionHeader("Mobile Platform & Release Experience");
+
+  const platformBullets = [
+    {
+      title: "Android",
+      desc: "10+ years of production Android application development across consumer, enterprise and device-integrated applications.",
+    },
+    {
+      title: "Flutter",
+      desc: "Production cross-platform application development using Flutter and Dart, including state management, performance optimization and platform integration.",
+    },
+    {
+      title: "iOS",
+      desc: "Developed and published Flutter applications for iOS, including integration of native iOS functionality where Flutter platform capabilities required native implementation.",
+    },
+    {
+      title: "MethodChannel",
+      desc: "Implemented Dart-to-native bridges for platform-specific features and integrated native iOS code with Flutter applications.",
+    },
+    {
+      title: "Application Release",
+      desc: "Experience across mobile release workflows for Google Play and Apple App Store.",
+    },
+    {
+      title: "CI/CD",
+      desc: "Automated mobile validation, linting, testing, build and distribution flows through GitLab CI/CD and Firebase App Distribution.",
+    },
+    {
+      title: "Production Engineering",
+      desc: "Debugging, performance optimization, crash/reliability improvements, device integration and production issue resolution.",
+    },
+  ];
+
+  for (const item of platformBullets) {
+    ensureSpace(7);
+    const line = `**${item.title}:** ${item.desc}`;
+    doc.setFont("times", "bold");
+    doc.setFontSize(9.2);
+    doc.setTextColor(50, 50, 50);
+    doc.text("•", leftMargin + 2.0, y);
+
+    renderRichLine(line, leftMargin + 5.2, contentWidth - 5.2, 9.2, 3.6);
+    y += 0.3;
+  }
+  y += 1.2;
+
+  // ==========================================
+  // 6. EDUCATION
   // ==========================================
   drawSectionHeader("Education");
 
+  ensureSpace(12);
   // Line 1: Institution (Left) | Location (Right)
   doc.setFont("times", "bold");
-  doc.setFontSize(10.8);
+  doc.setFontSize(10.5);
   doc.setTextColor(0, 0, 0);
   doc.text(PERSONAL_INFO.education.institution, leftMargin, y);
   doc.text("Ahmedabad, India", leftMargin + contentWidth, y, {
     align: "right",
   });
-  y += 4.2;
+  y += 4.0;
 
   // Line 2: Degree (Left, Italic) | Period (Right, Italic)
   doc.setFont("times", "italic");
-  doc.setFontSize(10.0);
+  doc.setFontSize(9.8);
   doc.setTextColor(30, 30, 30);
   doc.text(PERSONAL_INFO.education.degree, leftMargin, y);
   doc.text(PERSONAL_INFO.education.period, leftMargin + contentWidth, y, {
     align: "right",
   });
 
-  // Strict 1-page output guarantee
-  while (doc.getNumberOfPages() > 1) {
-    doc.deletePage(doc.getNumberOfPages());
+  // Add clean page numbers / footers
+  const totalPages = doc.getNumberOfPages();
+  for (let p = 1; p <= totalPages; p++) {
+    doc.setPage(p);
+    doc.setFont("times", "normal");
+    doc.setFontSize(8.5);
+    doc.setTextColor(120, 120, 120);
+    doc.text(
+      `Vijay Makwana — Senior Mobile Engineer  |  ${p} of ${totalPages}`,
+      pageWidth / 2,
+      291,
+      { align: "center" }
+    );
   }
 
   // Trigger immediate file download
