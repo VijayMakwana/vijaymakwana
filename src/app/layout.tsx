@@ -18,7 +18,7 @@ const displaySans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://vijaymakwana-87453.web.app"),
+  metadataBase: new URL("https://vijaymakwana.vercel.app"),
   title: "Vijay Makwana — Senior Mobile Engineer | Android • Flutter • iOS",
   description:
     "Senior Mobile Engineer with 10+ years of experience building, shipping and maintaining production mobile applications across Android, Flutter and iOS.",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     title: "Vijay Makwana — Senior Mobile Engineer | Android • Flutter • iOS",
     description:
       "10+ Years of Android, Flutter, iOS, and Offline-First Architecture experience.",
-    url: "https://vijaymakwana-87453.web.app/",
+    url: "https://vijaymakwana.vercel.app/",
     siteName: "Vijay Makwana Portfolio",
     images: [
       {

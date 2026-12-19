@@ -1,9 +1,17 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useSyncExternalStore } from "react";
 import { MonogramLogo } from "@/components/MonogramLogo";
 
 const PRELOADER_WORDS = ["Hello", "Namaste", "Mobile Craft"];
+const emptySubscribe = () => () => {};
+
+function getClientPreloaderEligible(): boolean {
+  if (typeof window === "undefined") return false;
+  const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const seen = window.sessionStorage?.getItem("vm_preloader_seen");
+  return !reduced && !seen;
+}
 
 /**
  * First-visit editorial preloader curtain inspired by the reference site:
@@ -11,25 +19,22 @@ const PRELOADER_WORDS = ["Hello", "Namaste", "Mobile Craft"];
  * elliptical clip-path wipe, and synchronized [data-preloader] entrance gating.
  */
 export function Preloader() {
-  const [phase, setPhase] = useState<"hidden" | "run" | "exit">("hidden");
+  const initialEligible = useSyncExternalStore(
+    emptySubscribe,
+    getClientPreloaderEligible,
+    () => false
+  );
+  const [phase, setPhase] = useState<"run" | "exit" | "hidden">("run");
   const [wordIndex, setWordIndex] = useState(0);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    const html = document.documentElement;
-    const reduced = window.matchMedia?.(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    const seen = window.sessionStorage?.getItem("vm_preloader_seen");
-
-    if (reduced || seen) {
-      html.removeAttribute("data-preloader");
+    if (!initialEligible) {
+      document.documentElement.removeAttribute("data-preloader");
       return;
     }
 
+    const html = document.documentElement;
     html.setAttribute("data-preloader", "run");
-    setPhase("run");
-    window.sessionStorage?.setItem("vm_preloader_seen", "1");
 
     const wordInterval = window.setInterval(() => {
       setWordIndex((prev) =>
@@ -44,18 +49,20 @@ export function Preloader() {
 
     const hideTimer = window.setTimeout(() => {
       html.removeAttribute("data-preloader");
+      window.sessionStorage?.setItem("vm_preloader_seen", "1");
       setPhase("hidden");
     }, 1680);
 
     return () => {
       html.removeAttribute("data-preloader");
+      window.sessionStorage?.setItem("vm_preloader_seen", "1");
       window.clearInterval(wordInterval);
       window.clearTimeout(exitTimer);
       window.clearTimeout(hideTimer);
     };
-  }, []);
+  }, [initialEligible]);
 
-  if (phase === "hidden") return null;
+  if (!initialEligible || phase === "hidden") return null;
 
   return (
     <div

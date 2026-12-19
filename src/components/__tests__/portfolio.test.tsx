@@ -38,6 +38,11 @@ vi.mock("next/link", () => ({
   ),
 }));
 
+vi.mock("next/font/google", () => ({
+  Outfit: () => ({ variable: "--font-outfit" }),
+  Plus_Jakarta_Sans: () => ({ variable: "--font-display" }),
+}));
+
 const mockGenerateResumePDF = vi.fn();
 vi.mock("@/lib/generate-pdf", () => ({
   generateResumePDF: () => mockGenerateResumePDF(),
@@ -413,7 +418,7 @@ describe("Editorial Card-Deck Portfolio Redesign (F-1)", () => {
 
     // Skills nav link uses consistent full-screen card loader & category filtering
     mockPathname = "/skills";
-    const { unmount: uSkills } = render(
+    const { unmount: uSkills, rerender: rerenderSkills } = render(
       <SiteShell>
         <SkillsPage />
       </SiteShell>
@@ -437,8 +442,30 @@ describe("Editorial Card-Deck Portfolio Redesign (F-1)", () => {
       vi.advanceTimersByTime(400);
     });
     expect(mockPush).toHaveBeenCalledWith("/career");
+    mockPathname = "/career";
+    rerenderSkills(
+      <SiteShell>
+        <CareerPage />
+      </SiteShell>
+    );
+    act(() => {
+      vi.advanceTimersByTime(20);
+    });
+    expect(document.querySelector(".vm-transition-dissolving")).toBeInTheDocument();
+    act(() => {
+      vi.advanceTimersByTime(350);
+    });
+    expect(document.querySelector(".vm-transition-layer")).not.toBeInTheDocument();
     window.matchMedia = origMatchMediaSkills;
     vi.useRealTimers();
+    uSkills();
+
+    mockPathname = "/skills";
+    const { unmount: uSkillsFilter } = render(
+      <SiteShell>
+        <SkillsPage />
+      </SiteShell>
+    );
     fireEvent.click(screen.getByRole("tab", { name: "Mobile Platforms" }));
     expect(
       screen.queryByRole("heading", { name: "Testing & Quality" })
@@ -449,7 +476,7 @@ describe("Editorial Card-Deck Portfolio Redesign (F-1)", () => {
     expect(
       screen.getByRole("heading", { name: "Testing & Quality" })
     ).toBeInTheDocument();
-    uSkills();
+    uSkillsFilter();
 
     // Projects filter & lightbox
     mockPathname = "/projects";
@@ -627,5 +654,11 @@ describe("Editorial Card-Deck Portfolio Redesign (F-1)", () => {
       textSpy.mockRestore();
       saveSpy.mockRestore();
     }
+  });
+
+  it("exports canonical Vercel metadataBase and OpenGraph URL", async () => {
+    const { metadata } = await import("@/app/layout");
+    expect(metadata.metadataBase?.toString()).toBe("https://vijaymakwana.vercel.app/");
+    expect(metadata.openGraph?.url).toBe("https://vijaymakwana.vercel.app/");
   });
 });
