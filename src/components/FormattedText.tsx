@@ -27,7 +27,7 @@ export function FormattedText({ text, className }: FormattedTextProps) {
               href={url}
               target="_blank"
               rel="noreferrer"
-              className="font-semibold text-blue-600 dark:text-blue-400 hover:underline hover:text-blue-700 dark:hover:text-blue-300"
+              className="font-semibold text-[#0a3f74] hover:underline"
             >
               {linkText}
             </a>
@@ -53,7 +53,7 @@ export function FormattedText({ text, className }: FormattedTextProps) {
               href={url}
               target="_blank"
               rel="noreferrer"
-              className="font-semibold text-blue-600 dark:text-blue-400 hover:underline hover:text-blue-700 dark:hover:text-blue-300"
+              className="font-semibold text-[#0a3f74] hover:underline"
             >
               {linkText}
             </a>
@@ -62,7 +62,7 @@ export function FormattedText({ text, className }: FormattedTextProps) {
           parts.push(
             <strong
               key={key++}
-              className="font-semibold text-zinc-950 dark:text-zinc-100"
+              className="font-semibold text-[#001524]"
             >
               {inner}
             </strong>
@@ -87,7 +87,7 @@ export function FormattedText({ text, className }: FormattedTextProps) {
               href={url}
               target="_blank"
               rel="noreferrer"
-              className="font-medium text-blue-600 dark:text-blue-400 hover:underline hover:text-blue-700 dark:hover:text-blue-300"
+              className="font-medium text-[#0a3f74] hover:underline"
             >
               {linkText}
             </a>

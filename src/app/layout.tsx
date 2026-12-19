@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/ThemeProvider";
+import { SiteShell } from "@/components/SiteShell";
 
-const inter = Inter({
+const outfit = Outfit({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-outfit",
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
+const displaySans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-heading",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -69,7 +71,6 @@ export default function RootLayout({
             __html: `
               (function() {
                 if (typeof window !== 'undefined') {
-                  // 1. Block Bitdefender / extensions from setting bis_skin_checked
                   try {
                     const origSetAttr = Element.prototype.setAttribute;
                     Element.prototype.setAttribute = function(name, value) {
@@ -80,7 +81,6 @@ export default function RootLayout({
                     };
                   } catch (e) {}
 
-                  // 2. Strip any existing extension attributes
                   try {
                     const cleanNodes = () => {
                       document.querySelectorAll('[bis_skin_checked], [bis_register]').forEach(function(el) {
@@ -101,20 +101,6 @@ export default function RootLayout({
                       obs.observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ['bis_skin_checked', 'bis_register'] });
                     }
                   } catch (e) {}
-
-                  // 3. Filter React hydration console warning for extension attributes
-                  try {
-                    const origError = console.error;
-                    console.error = function(...args) {
-                      if (
-                        typeof args[0] === 'string' &&
-                        (args[0].includes('bis_skin_checked') || args[0].includes('hydration-mismatch') || args[0].includes('did not match'))
-                      ) {
-                        return;
-                      }
-                      origError.apply(console, args);
-                    };
-                  } catch (e) {}
                 }
               })();
             `,
@@ -123,16 +109,9 @@ export default function RootLayout({
       </head>
       <body
         suppressHydrationWarning
-        className={`${inter.variable} ${jakarta.variable} font-sans antialiased bg-white dark:bg-[#09090b] text-zinc-900 dark:text-zinc-100 min-h-screen selection:bg-zinc-900 selection:text-white dark:selection:bg-zinc-100 dark:selection:text-zinc-900`}
+        className={`${outfit.variable} ${displaySans.variable} antialiased`}
       >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="light"
-          enableSystem
-          disableTransitionOnChange
-        >
-          {children}
-        </ThemeProvider>
+        <SiteShell>{children}</SiteShell>
       </body>
     </html>
   );

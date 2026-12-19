@@ -6,8 +6,16 @@ export interface ExperienceItem {
   location: string;
   companyUrl: string;
   current?: boolean;
+  previewImage?: string;
   highlights: string[];
   technologies: string[];
+}
+
+export interface ProjectArchitectureCard {
+  badge: string;
+  title: string;
+  subtitle: string;
+  specs: { k: string; v: string }[];
 }
 
 export interface ProjectItem {
@@ -15,13 +23,16 @@ export interface ProjectItem {
   title: string;
   tagline: string;
   description: string;
-  platform: "Android" | "Flutter" | "EPOS / Enterprise";
+  platform: "Android" | "Flutter" | "EPOS / Enterprise" | "AI & Tooling";
   downloads?: string;
   isPrivateEnterprise?: boolean;
   deploymentTarget?: string;
   playStoreUrl?: string;
+  secondaryStoreUrl?: { label: string; url: string };
   webUrl?: string;
   previewImage?: string;
+  galleryImages?: string[];
+  architectureCard?: ProjectArchitectureCard;
   technologies: string[];
   highlights: string[];
 }
@@ -36,10 +47,77 @@ export interface PlatformExperienceItem {
   description: string;
 }
 
+export interface PortfolioCardItem {
+  id: "skills" | "career" | "platforms" | "projects" | "about";
+  number: string;
+  title: string;
+  href: string;
+  slug: string;
+  color: string;
+  description: string;
+}
+
+export interface FoundationMilestone {
+  year: string;
+  label: string;
+  title: string;
+  subtitle: string;
+  active?: boolean;
+}
+
+export const PORTFOLIO_CARDS: PortfolioCardItem[] = [
+  {
+    id: "skills",
+    number: "01",
+    title: "Skills",
+    href: "/skills",
+    slug: "vijaymakwana-01",
+    color: "#3b6dc4",
+    description: "Education & 10 technical capability matrices",
+  },
+  {
+    id: "career",
+    number: "02",
+    title: "Career",
+    href: "/career",
+    slug: "vijaymakwana-02",
+    color: "#ad4650",
+    description: "10+ years across Abhibus - Ixigo, Fynd, Recro & Inexture",
+  },
+  {
+    id: "platforms",
+    number: "03",
+    title: "Platforms",
+    href: "/platforms",
+    slug: "vijaymakwana-03",
+    color: "#8e4cc1",
+    description: "Android, Flutter, iOS, MethodChannel & CI/CD release craft",
+  },
+  {
+    id: "projects",
+    number: "04",
+    title: "Projects",
+    href: "/projects",
+    slug: "vijaymakwana-04",
+    color: "#1f822b",
+    description: "10M+ scale consumer apps & EPOS enterprise hardware",
+  },
+  {
+    id: "about",
+    number: "05",
+    title: "About",
+    href: "/about",
+    slug: "vijaymakwana-05",
+    color: "#8f6d08",
+    description: "Engineering philosophy, career metrics & direct contact",
+  },
+];
+
 export const PERSONAL_INFO = {
   name: "Vijay Makwana",
   title: "Senior Mobile Engineer",
-  headline: "Android • Flutter • iOS • Kotlin • Dart • TypeScript",
+  headline: "Android • Flutter • iOS • Kotlin • Swift • Dart • TypeScript",
+  heroHeadline: "Engineering mobile systems that scale from pocket to EPOS.",
   location: "India",
   phone: "+91 76008 47698",
   email: "makwanavijay153@gmail.com",
@@ -47,9 +125,9 @@ export const PERSONAL_INFO = {
   experienceYears: "10+",
   avatarUrl: "/assets/vijay_profile.jpg",
   shortBio:
-    "Senior Mobile Engineer with 10+ years of experience building, shipping and maintaining production mobile applications across Android, Flutter and iOS. Strong background in Kotlin, Dart, Flutter and TypeScript, with hands-on experience in scalable mobile architecture, REST/API integration, automated testing, CI/CD, offline-first systems, payments, native platform integrations (MethodChannel & iOS) and production support.",
+    "Senior Mobile Engineer with 10+ years of experience building, shipping and maintaining production mobile applications across Android, Flutter and iOS. Strong background in Kotlin, Swift, Dart, Flutter and TypeScript, spanning multi-module SDKs, Jetpack Compose, offline-first EPOS systems, automated UI/unit testing, CI/CD, full-stack Next.js consoles and AI-agentic developer tooling.",
   longBio:
-    "Over the past decade, I've designed and delivered mission-critical applications ranging from consumer platforms with 10M+ downloads (Tira, GoFynd) to offline-first distributed systems running on EPOS smart devices across zero-connectivity highways (Abhibus - Ixigo DriverApp). I combine deep mobile platform fundamentals across Android, Flutter, and iOS with modern AI-agentic developer environments (Claude Code & Codex across CLI & desktop, Jira/GitLab MCPs, branch-isolated task planning, autonomous CI/CD pipelines, and Android CLI simulator testing) for high-velocity, production-grade delivery.",
+    "Over the past decade, I've designed and delivered mission-critical software ranging from 10M+ download consumer platforms (Tira, GoFynd) and the AbhiBus multi-module Android SDK inside ixigo Trains to an offline-first EPOS DriverApp, white-label Kotlin/Swift store apps, a Next.js + Supabase operations console, and MobileGenAI — a TypeScript MCP engineering platform powering spec-driven UI testing and confidence-gated delivery.",
   socialLinks: {
     github: "https://github.com/vijaymakwana",
     linkedin: "https://linkedin.com/in/vijay-makwana1511",
@@ -63,6 +141,41 @@ export const PERSONAL_INFO = {
   },
 };
 
+export const FOUNDATION_MILESTONES: FoundationMilestone[] = [
+  {
+    year: "2012 – 2016",
+    label: "Bachelor of Engineering",
+    title: "B.E. in Information Technology",
+    subtitle: "Vishwakarma Government Engineering College, Ahmedabad",
+  },
+  {
+    year: "2016 – 2020",
+    label: "Inexture Solutions",
+    title: "Senior Android Engineer",
+    subtitle: "Production consumer apps, Google Maps, Room & ExoPlayer",
+  },
+  {
+    year: "2020 – 2021",
+    label: "Recro / Recrosoft",
+    title: "Senior Android Engineer",
+    subtitle: "DealerSocket CRM (10K+ DAU) & Jetpack Compose delivery",
+  },
+  {
+    year: "2021 – 2025",
+    label: "Fynd (Jio-Fynd)",
+    title: "SDE II — Android & Flutter",
+    subtitle: "Tira (10M+ installs), PixelBin (Flutter Android/iOS), Store OS",
+  },
+  {
+    year: "2026 – Present",
+    label: "Abhibus - Ixigo",
+    title: "Senior Software Engineer II (Mobile)",
+    subtitle:
+      "AbhiBus Android SDK (ixigo Trains), EPOS DriverApp, Native iOS Shells & AI Tooling",
+    active: true,
+  },
+];
+
 export const QUICK_STATS = [
   { value: "10+", label: "Years Experience" },
   { value: "10M+", label: "Consumer Installs" },
@@ -74,73 +187,181 @@ export const MOBILE_PLATFORM_EXPERIENCE: PlatformExperienceItem[] = [
   {
     title: "Android",
     description:
-      "10+ years of production Android application development across consumer, enterprise and device-integrated applications.",
+      "10+ years of production Android engineering across 10M+ consumer apps, multi-module SDKs (Koin, Compose, Navigation 3), partner host integrations, and offline-first EPOS systems.",
   },
   {
     title: "Flutter",
     description:
-      "Production cross-platform application development using Flutter and Dart, including state management, performance optimization and platform integration.",
+      "Production cross-platform application development using Flutter and Dart, including BLoC state management, Dart Isolates optimization and platform integration.",
   },
   {
     title: "iOS",
     description:
-      "Developed and published Flutter applications for iOS, including integration of native iOS functionality where Flutter platform capabilities required native implementation.",
+      "Built and published native iOS apps in Swift (WKWebView, WKDownload, hardened UrlPolicy, per-operator xcconfig branding schemes) alongside native iOS integrations for Flutter.",
   },
   {
     title: "MethodChannel",
     description:
-      "Implemented Dart-to-native bridges for platform-specific features and integrated native iOS code with Flutter applications.",
+      "Implemented Dart-to-native bridges and injected JS/WebKit platform bridges (APP_PLATFORM, native ticket downloads) across Android and iOS.",
   },
   {
     title: "Application Release",
     description:
-      "Experience across mobile release workflows for Google Play and Apple App Store.",
+      "End-to-end Play Store and App Store delivery across white-label multi-operator app flavors, signing, BOM publishing and staged production rollouts.",
   },
   {
     title: "CI/CD",
     description:
-      "Automated mobile validation, linting, testing, build and distribution flows through GitLab CI/CD and Firebase App Distribution.",
+      "Automated validation, Kover coverage gates, Maestro impact-mapped UI test suites, Robolectric/Roborazzi checks, and GitLab CI/CD pipelines to Firebase App Distribution.",
   },
   {
     title: "Production Engineering",
     description:
-      "Debugging, performance optimization, crash/reliability improvements, device integration and production issue resolution.",
+      "Cross-host RCA (SDK network replay & BOM diagnostics), layered observability (Sentry, Bugfender, HyperLog, Crashlytics), Slack alerting and production reliability.",
   },
 ];
 
 export const FEATURED_PROJECTS: ProjectItem[] = [
   {
     id: "abhibus-driverapp",
-    title: "Abhibus - Ixigo DriverApp",
-    tagline: "Enterprise Offline-First Mobility Platform on EPOS Smart Hardware",
+    title: "GDS DriverApp & White-Label EPOS Platform",
+    tagline:
+      "Built-from-Scratch Offline EPOS Driver Suite, Next.js Console & Native iOS/Android Shells",
     description:
-      "A private enterprise mobility platform built for Abhibus - Ixigo (ixigo Group) bus operators and drivers, deployed on EPOS handheld smart terminals. Operates through zero-connectivity highway corridors with built-in thermal printer ticket issuance, NFC/EMV Tap-to-Pay card payments, dynamic UPI integration, and cryptographic transaction durability.",
+      "End-to-end multi-operator bus platform built from scratch across three production surfaces: a modular Kotlin/Compose DriverApp for EPOS terminals, a Next.js + Supabase/Firebase operations workspace, and multi-flavor Kotlin Android & native Swift iOS passenger apps.",
     platform: "EPOS / Enterprise",
     isPrivateEnterprise: true,
-    deploymentTarget: "EPOS Enterprise Store",
+    deploymentTarget: "EPOS Enterprise Store + Play Store & App Store (White-Label)",
     webUrl: "https://www.abhibus.com/",
+    architectureCard: {
+      badge: "Offline-First EPOS + Full-Stack Suite",
+      title: "DriverApp, Ops Console & Store Shells",
+      subtitle:
+        "Modular app -> feature -> core Android hardware runtime paired with Next.js RBAC ops telemetry and native Swift/Kotlin shells.",
+      specs: [
+        { k: "DriverApp", v: "Compose • Navigation 3 • MVI" },
+        { k: "Durability", v: "Room Recovery Ledger • AES-GCM" },
+        { k: "Peripherals", v: "PaySwiff/Nexgo Print • UPI Guard" },
+        { k: "Companion", v: "Next.js / Supabase • Swift iOS" },
+      ],
+    },
     technologies: [
       "Kotlin",
       "Jetpack Compose",
+      "Navigation 3",
+      "Swift (WKWebView)",
       "MVI Architecture",
-      "EPOS SDK",
-      "Thermal Printer SDK",
-      "Tap-to-Pay & UPI",
-      "AndroidKeyStore (AES-GCM/RSA)",
+      "Hilt",
       "Room",
       "WorkManager",
       "MQTT",
-      "Firestore",
-      "Hilt",
+      "EPOS Thermal Print SDK",
+      "Next.js",
+      "Supabase RBAC/RLS",
+      "Firebase Cloud Functions",
     ],
     highlights: [
-      "Modular architecture backed by automated unit tests and strict MVI unidirectional data flow.",
-      "Custom hardware integration: Thermal receipt printing for instant cash/card tickets and NFC Tap-to-Pay EMV transactions.",
-      "Multi-mode payment pipeline integrating Cash, UPI QR, and card swipes with idempotent backend reconciliation.",
-      "Dual cryptographic durability: Room database encrypted with AES-GCM and secondary RSA-encrypted recovery journal in Firestore.",
-      "Sub-second presence via MQTT and live booking/fare stream updates via Firestore listeners.",
+      "Built the modular clean-architecture GDS DriverApp (app -> feature:* -> core:* with Kover coverage gates) featuring MVI, atomic Room commits, MQTT live-trip foreground service, and offline booking recovery ledger.",
+      "Integrated headless PaySwiff/Nexgo EPOS thermal printing, berth/mixed seat booking, UPI status-recheck payment protection, and HyperLog/Sentry/Bugfender behind Remote Config kill-switches.",
+      "Built a Next.js / React / Supabase RBAC operations console with explicit staging/prod login safety, Firestore/Storage/Remote Config inspectors, and Firebase Functions Slack failure alerts.",
+      "Modernized the Android passenger shell (Java to Kotlin) and shipped native Swift iOS (WKWebView, WKDownload, per-operator xcconfig schemes, UrlPolicy tests) to Play Store and App Store.",
     ],
-    previewImage: "/assets/storeos1.jpg",
+    galleryImages: [],
+  },
+  {
+    id: "abhibus-android-sdk",
+    title: "AbhiBus Android App & ixigo Host SDK",
+    tagline:
+      "10M+ Download Consumer Bus App & Multi-Module SDK Inside ixigo Trains",
+    description:
+      "Core mobile engineering across the flagship AbhiBus consumer Android app (10M+ Google Play downloads) and its modular SDK powering dynamic-feature bus search, 360° bus interiors, RTC booking, and post-booking flows inside ixigo Trains.",
+    platform: "Android",
+    downloads: "10M+ Downloads",
+    playStoreUrl:
+      "https://play.google.com/store/apps/details?id=com.app.abhibus&hl=en_IN&gl=IN",
+    secondaryStoreUrl: {
+      label: "ixigo Trains (SDK Host)",
+      url: "https://play.google.com/store/apps/details?id=com.ixigo.train.ixitrain&hl=en_IN&gl=IN",
+    },
+    webUrl: "https://www.abhibus.com/",
+    previewImage: "/assets/abhibus2.jpg",
+    architectureCard: {
+      badge: "Multi-Module SDK & Host Integration",
+      title: "AbhiBus BOM + ixigo Trains Host",
+      subtitle:
+        "Published multi-module Kotlin/Compose SDK embedded inside partner dynamic-feature hosts with honest Maestro UI gates.",
+      specs: [
+        { k: "UI & State", v: "Jetpack Compose • Koin • StateFlow" },
+        { k: "Host SDK", v: "ixigo BOM • Dynamic Feature Module" },
+        { k: "Android 16", v: "ProgressStyle Live Update Service" },
+        { k: "QA Suite", v: "Maestro UI Flows • Robolectric" },
+      ],
+    },
+    technologies: [
+      "Kotlin",
+      "Jetpack Compose",
+      "Koin",
+      "StateFlow / MVI",
+      "Dynamic Feature SDK",
+      "Android 16 ProgressStyle",
+      "CleverTap & Adjust",
+      "Maestro UI Tests",
+      "Robolectric & Roborazzi",
+      "MockK & JUnit4",
+      "GitLab CI/CD",
+    ],
+    highlights: [
+      "Delivered flagship features across the 10M+ download AbhiBus Android app and host SDK: 360° bus inspection flows, Govt RTC booking (APSRTC, TGSRTC, KSRTC, UPSRTC), Safety-Verified & Pink Seats filtering, Modify Booking, Reschedule workflows, Seat-level Offers & GIBS carousel, and Android 16 promoted Live Tracking notifications.",
+      "Diagnosed and resolved cross-host SSO cookie persistence, payment BOM compatibility, wallet crash scenarios, and Adjust-to-CleverTap attribution inside the ixigo Trains host app via local BOM builds.",
+      "Scaled the impact-mapped Maestro UI test suite with honest PASS/SKIP/FAIL contracts and release-minified execution backed by JUnit, Robolectric, and MockK unit tests.",
+    ],
+    galleryImages: [
+      "/assets/abhibus2.jpg",
+      "/assets/abhibus4.jpg",
+      "/assets/abhibus1.jpg",
+      "/assets/abhibus3.jpg",
+      "/assets/abhibus5.jpg",
+      "/assets/abhibus6.jpg",
+    ],
+  },
+  {
+    id: "mobilegenai-platform",
+    title: "MobileGenAI: Agentic Mobile Dev Platform",
+    tagline:
+      "TypeScript MCP Server, Quality Gates & Multi-Agent Plugin for Mobile Teams",
+    description:
+      "Solely authored engineering automation platform written in TypeScript with Vitest suites and LLM pressure evals, turning AI coding into a spec-driven, consent-gated workflow for Android and Flutter teams across Claude Code, Codex, Cursor, Copilot, and Gemini CLI; also a core contributor to the Atlas ticket-to-MR Electron/React app.",
+    platform: "AI & Tooling",
+    architectureCard: {
+      badge: "AI-Agentic Engineering Platform",
+      title: "MCP Server + Confidence Gates",
+      subtitle:
+        "Deterministic tool-enforced workflow connecting Jira/GitLab specs, Maestro device runs, screenshot diffs, and review panels.",
+      specs: [
+        { k: "Platform", v: "MCP Tools • Workflow Skills • Agents" },
+        { k: "Quality Gates", v: "Base-vs-Head • Kover • Pixelmatch" },
+        { k: "Guardrails", v: "Lifecycle Hooks • Human Approvals" },
+        { k: "Verification", v: "Vitest Suites • LLM Pressure Evals" },
+      ],
+    },
+    technologies: [
+      "TypeScript",
+      "Node.js",
+      "@modelcontextprotocol/sdk",
+      "Claude Code & Codex",
+      "Electron & React",
+      "Vitest",
+      "SQLite",
+      "Pixelmatch",
+      "Maestro & ADB",
+      "Jira & GitLab MCPs",
+    ],
+    highlights: [
+      "Built an extensive suite of deterministic MCP tools, workflow skills, specialized agents, and lifecycle hook guards orchestrating Gradle, Flutter, adb, Maestro impact testing, pixel-diff screenshots, accessibility, and Play-policy checks.",
+      "Engineered honest base-vs-head reporting where unavailable checks never pass as green, backed by explicit human-words consent verification and cited knowledge bases.",
+      "Core contributor to the Atlas ticket-to-MR Electron/React desktop app and plugin, plus Java / Spring Boot & React dynamic-pricing services.",
+    ],
+    galleryImages: [],
   },
   {
     id: "tira-beauty",
@@ -163,11 +384,20 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
       "ModiFace AR SDK",
     ],
     highlights: [
-      "Led Android engineering team of 7 developers to architect and build the app from ground up to national launch.",
+      "Led the Android engineering team to architect and build the app from the ground up to national launch.",
       "Integrated ModiFace Virtual Try-On (VTO) SDK for live camera-based AR makeup simulation.",
       "Built resilient Juspay payment checkout pipeline with seamless intent fallback and 99.8% crash-free rate.",
     ],
     previewImage: "/assets/tira1.jpg",
+    galleryImages: [
+      "/assets/tira1.jpg",
+      "/assets/tira2.jpg",
+      "/assets/tira3.jpg",
+      "/assets/tira4.jpg",
+      "/assets/tira5.jpg",
+      "/assets/tira6.jpg",
+      "/assets/tira7.jpg",
+    ],
   },
   {
     id: "pixelbin-ai",
@@ -193,6 +423,14 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
       "Bridged native Android/iOS camera hardware pipelines and bitmap memory buffers via Method Channels.",
     ],
     previewImage: "/assets/pixelbin1.jpg",
+    galleryImages: [
+      "/assets/pixelbin1.jpg",
+      "/assets/pixelbin2.jpg",
+      "/assets/pixelbin3.jpg",
+      "/assets/pixelbin4.jpg",
+      "/assets/pixelbin5.jpg",
+      "/assets/pixelbin6.jpg",
+    ],
   },
   {
     id: "fynd-storeos",
@@ -216,7 +454,16 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
       "Integrated handheld barcode scanners and thermal receipt printers for fast retail checkout.",
       "Built responsive master-detail layouts optimized for both mobile and in-store tablet stands.",
     ],
-    previewImage: "/assets/storeos2.jpg",
+    previewImage: "/assets/storeos1.jpg",
+    galleryImages: [
+      "/assets/storeos1.jpg",
+      "/assets/storeos2.jpg",
+      "/assets/storeos3.jpg",
+      "/assets/storeos4.jpg",
+      "/assets/storeos5.jpg",
+      "/assets/storeos6.jpg",
+      "/assets/storeos7.jpg",
+    ],
   },
   {
     id: "gofynd",
@@ -234,6 +481,16 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
       "Integrated updated Fynd Development Kit (FDK) across Cart, Auth, PLP, and Order management.",
     ],
     previewImage: "/assets/fynd1.jpg",
+    galleryImages: [
+      "/assets/fynd1.jpg",
+      "/assets/fynd2.jpg",
+      "/assets/fynd3.jpg",
+      "/assets/fynd4.jpg",
+      "/assets/fynd5.jpg",
+      "/assets/fynd6.jpg",
+      "/assets/fynd7.jpg",
+      "/assets/fynd8.jpg",
+    ],
   },
   {
     id: "dealersocket-crm",
@@ -259,6 +516,15 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
       "Built comprehensive automated test suites with JUnit, Koin, and Mockito ensuring high stability.",
     ],
     previewImage: "/assets/ds1.jpg",
+    galleryImages: [
+      "/assets/ds1.jpg",
+      "/assets/ds2.jpg",
+      "/assets/ds3.jpg",
+      "/assets/ds4.jpg",
+      "/assets/ds5.jpg",
+      "/assets/ds6.jpg",
+      "/assets/ds7.jpg",
+    ],
   },
 ];
 
@@ -271,36 +537,32 @@ export const EXPERIENCES: ExperienceItem[] = [
     location: "Hyderabad, India",
     companyUrl: "https://www.abhibus.com/",
     current: true,
+    previewImage: "/assets/abhibus2.jpg",
     highlights: [
-      "Architected and developed a modular Android application for bus operators and drivers using **Kotlin, Jetpack Compose, MVI and Hilt**, with automated unit testing.",
-      "Developed mobile workflows for **EPOS handheld smart terminals**, integrating **thermal printer SDKs, NFC/EMV Tap-to-Pay, Dynamic UPI** and cash collection.",
-      "Designed and implemented an **offline-first trip execution engine** using **Room and WorkManager** for zero-connectivity highway environments, with ordered replay and durable synchronization.",
-      "Implemented secure offline data durability using **AES-GCM/RSA cryptographic mechanisms**.",
-      "Built automated **GitLab CI/CD flows** covering test execution, coverage reporting, linting, release builds and **Firebase App Distribution**.",
-      "Implemented **Android CLI simulator testing** to automate and standardize mobile validation workflows.",
-      "Designed and applied **AI-agentic engineering workflows using Claude Code and Codex**, including feature decomposition into modular subtasks, implementation planning, specification review and branch-isolated execution.",
-      "Integrated **Jira MCP and GitLab MCP** workflows into development processes to automate task context retrieval, implementation workflows and engineering operations.",
-      "Established **automated engineering flows** that connect planning, implementation, validation and release activities, reducing repetitive manual development operations.",
+      "**AbhiBus Multi-Module Android App & ixigo Host SDK:** Delivered modular Kotlin/Compose features (Modify Booking, Reschedule, Seat-level Offers, Women Zone, Android 16 **ProgressStyle Live Update** notifications) and resolved cross-host SSO cookie, payment BOM, and wallet bugs verified inside **ixigo Trains** via local SDK builds.",
+      "**GDS DriverApp (Built from scratch):** Architected modular clean-architecture (app -> feature:* -> core:* with Kover coverage gates) using **Jetpack Compose, Navigation 3, MVI, Hilt, Room offline sync recovery ledger, MQTT live telemetry**, **PaySwiff/Nexgo EPOS thermal printing**, UPI status-recheck protection, and **AES-GCM/RSA durability**.",
+      "**White-Label Android & Native Swift iOS Store Apps:** Migrated the Android operator shell from Java to Kotlin and built native **iOS Swift (WKWebView, WKDownload, per-operator xcconfig schemes, unit-tested UrlPolicy)** with native ticket download and checkout bridges, shipping production Play Store and App Store releases.",
+      "**Full-Stack Ops Console & Cloud Services:** Built the companion **Next.js / React / Supabase RBAC / Firebase** operations dashboard with Firestore/Storage/Remote Config inspectors and **Firebase Cloud Functions** Slack alerting, plus **Java / Spring Boot** & React demand-calendar modules during HackWeek.",
+      "**MobileGenAI & Atlas AI-Agentic Tooling:** Solely authored **MobileGenAI**, a TypeScript MCP server and multi-agent engineering plugin with automated Vitest suites & LLM evals, and served as a core contributor to the **Atlas** ticket-to-MR Electron/React workspace.",
+      "**Automated Quality & CI/CD Gates:** Scaled the impact-mapped **Maestro UI test suite** with honest PASS/SKIP/FAIL contracts alongside JUnit, **MockK, Robolectric, Roborazzi**, Kover coverage, and automated GitLab CI/CD pipelines to Firebase App Distribution & app stores.",
     ],
     technologies: [
       "Kotlin",
       "Jetpack Compose",
-      "MVI",
-      "Hilt",
-      "Room",
-      "WorkManager",
+      "Navigation 3",
+      "Swift (iOS)",
+      "TypeScript",
+      "MVI / Koin / Hilt",
+      "Room & WorkManager",
+      "MQTT & Firestore",
+      "EPOS & Thermal Print SDK",
+      "Tap-to-Pay & Dynamic UPI",
       "AES-GCM / RSA",
-      "EPOS SDK",
-      "Thermal Printer SDK",
-      "Tap-to-Pay (NFC/EMV)",
-      "Dynamic UPI",
-      "Claude Code",
-      "Codex",
-      "Jira MCP",
-      "GitLab MCP",
+      "Maestro & Robolectric",
+      "Next.js / React / Supabase",
+      "Spring Boot",
+      "MCP Server / Claude Code",
       "GitLab CI/CD",
-      "Firebase App Distribution",
-      "Android CLI Simulator",
     ],
   },
   {
@@ -310,6 +572,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: "Apr 2021 – May 2025",
     location: "Mumbai, India",
     companyUrl: "https://www.fynd.com/",
+    previewImage: "/assets/tira1.jpg",
     highlights: [
       "Architected and developed **[Tira](https://www.tirabeauty.com/)** from scratch, delivering a production consumer application with **10M+ downloads** and a **99.8% crash-free rate**.",
       "Developed Tira using **Kotlin, MVVM and Dagger 2**, integrating the **Juspay SDK** for payment functionality and **ModiFace AR Virtual Try-On**.",
@@ -346,6 +609,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: "Aug 2020 – Mar 2021",
     location: "Bengaluru, India",
     companyUrl: "https://recro.io/",
+    previewImage: "/assets/ds1.jpg",
     highlights: [
       "Implemented Chat and Appointment modules for **[DealerSocket CRM](https://play.google.com/store/apps/details?id=com.dealersocket.crm&hl=en-IN)** using **Kotlin, MVVM and Coroutines**, supporting **10,000+ daily active users**.",
       "Built Udaan's Checklist Management application using **Kotlin, Jetpack Compose and Algolia search**.",
@@ -372,6 +636,7 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: "Aug 2016 – Jul 2020",
     location: "Ahmedabad, India",
     companyUrl: "https://www.inexture.com/",
+    previewImage: "/assets/helpr1.jpg",
     highlights: [
       "Developed and maintained multiple production Android applications, including Helpr, GTPL Buzz, Peoplenect and ProTeen.",
       "Implemented offline data caching using **Room** and network integration using **Retrofit**.",
@@ -407,17 +672,19 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     category: "Languages",
-    skills: ["Kotlin", "Dart", "Java", "TypeScript", "JavaScript"],
+    skills: ["Kotlin", "Swift", "Dart", "Java", "TypeScript", "JavaScript"],
   },
   {
     category: "Android & UI",
     skills: [
       "Jetpack Compose",
+      "Navigation 3",
       "Coroutines",
       "Flow",
       "StateFlow",
       "Room",
       "WorkManager",
+      "Android 16 ProgressStyle",
       "CameraX",
       "ML Kit",
     ],
@@ -428,6 +695,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
       "BLoC",
       "Dart Isolates",
       "MethodChannel",
+      "Swift WKWebView & WKDownload",
       "Native Platform Integration",
       "Android/iOS Build & Release",
     ],
@@ -438,32 +706,33 @@ export const SKILL_GROUPS: SkillGroup[] = [
       "MVVM",
       "MVI",
       "Clean Architecture",
-      "Modular Architecture",
+      "Multi-Module SDK & BOM",
       "Offline-First Systems",
       "SOLID",
-      "Hilt / Dagger 2",
+      "Hilt / Koin / Dagger 2",
     ],
   },
   {
     category: "API & Data",
     skills: [
       "REST APIs",
-      "JSON",
-      "Retrofit",
-      "Local Data Persistence",
-      "Offline Caching",
+      "JSON / Moshi",
+      "Retrofit / OkHttp",
+      "MQTT Real-Time",
+      "Supabase RBAC / PostgreSQL",
+      "Firestore & Offline Sync",
     ],
   },
   {
     category: "AI-Agentic Engineering",
     skills: [
-      "Claude Code",
+      "MCP Servers (@modelcontextprotocol/sdk)",
+      "Claude Code Plugins & Hooks",
       "Codex",
-      "Jira MCP",
-      "GitLab MCP",
-      "Task Decomposition",
-      "Branch Isolation",
-      "Automated Development Workflows",
+      "Jira & GitLab MCPs",
+      "Electron & React Tooling",
+      "Next.js / Spring Boot",
+      "Spec & Confidence Gates",
       "Automated CI/CD Flows",
     ],
   },
@@ -472,7 +741,8 @@ export const SKILL_GROUPS: SkillGroup[] = [
     skills: [
       "Git",
       "GitLab CI/CD",
-      "Automated Release Builds",
+      "Kover Coverage Gates",
+      "White-Label Flavors / xcconfig",
       "Firebase App Distribution",
       "Google Play Release",
       "Apple App Store Release",
@@ -484,21 +754,20 @@ export const SKILL_GROUPS: SkillGroup[] = [
       "Juspay SDK",
       "NFC/EMV",
       "Tap-to-Pay",
-      "UPI",
-      "Dynamic QR",
+      "UPI & Dynamic QR",
       "EPOS Devices",
-      "Thermal Printer SDK",
+      "PaySwiff / Nexgo Thermal Print",
     ],
   },
   {
     category: "Testing & Quality",
     skills: [
-      "Unit Testing",
-      "Instrumentation Testing",
-      "JUnit",
-      "Mockito",
-      "Turbine",
-      "Robolectric",
+      "Maestro Impact UI Flows",
+      "Unit & Instrumentation Testing",
+      "JUnit4 / MockK / Truth",
+      "Mockito & Turbine",
+      "Robolectric & Roborazzi",
+      "Vitest & LLM Evals",
       "MockWebServer",
       "Android CLI Simulator",
     ],
