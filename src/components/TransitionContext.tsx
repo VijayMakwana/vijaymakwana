@@ -72,7 +72,9 @@ export function PortfolioUIProvider({
   const pathname = usePathname();
   const prevPathnameRef = useRef<string>(pathname);
   const navTimerRef = useRef<number | null>(null);
+  const startDissolveTimerRef = useRef<number | null>(null);
   const dissolveTimerRef = useRef<number | null>(null);
+  const transitionActiveRef = useRef<boolean>(false);
 
   const [isCollabOpen, setIsCollabOpen] = useState(false);
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
@@ -106,7 +108,6 @@ export function PortfolioUIProvider({
 
   // Orchestrate route dissolve + fast subsequent entrance
   useEffect(() => {
-    setIsMobileNavOpen(false);
     const html = document.documentElement;
 
     if (prevPathnameRef.current !== pathname) {
@@ -115,22 +116,30 @@ export function PortfolioUIProvider({
       prevPathnameRef.current = pathname;
     }
 
+    if (startDissolveTimerRef.current !== null) {
+      window.clearTimeout(startDissolveTimerRef.current);
+      startDissolveTimerRef.current = null;
+    }
     if (dissolveTimerRef.current !== null) {
       window.clearTimeout(dissolveTimerRef.current);
       dissolveTimerRef.current = null;
     }
 
-    setTransition((prev) => {
-      if (!prev.active) {
-        html.removeAttribute("data-transition-phase");
-        html.removeAttribute("data-transition-reveal");
-        return prev;
-      }
+    if (!transitionActiveRef.current) {
+      html.removeAttribute("data-transition-phase");
+      html.removeAttribute("data-transition-reveal");
+      return;
+    }
+
+    startDissolveTimerRef.current = window.setTimeout(() => {
       html.setAttribute("data-transition-reveal", "true");
-      return { ...prev, phase: "dissolving" };
-    });
+      setTransition((prev) =>
+        prev.active ? { ...prev, phase: "dissolving" } : prev
+      );
+    }, 16);
 
     dissolveTimerRef.current = window.setTimeout(() => {
+      transitionActiveRef.current = false;
       html.removeAttribute("data-transition-phase");
       html.removeAttribute("data-transition-reveal");
       setTransition({
@@ -142,6 +151,10 @@ export function PortfolioUIProvider({
     }, 340);
 
     return () => {
+      if (startDissolveTimerRef.current !== null) {
+        window.clearTimeout(startDissolveTimerRef.current);
+        startDissolveTimerRef.current = null;
+      }
       if (dissolveTimerRef.current !== null) {
         window.clearTimeout(dissolveTimerRef.current);
         dissolveTimerRef.current = null;
@@ -203,6 +216,7 @@ export function PortfolioUIProvider({
       html.setAttribute("data-transition-phase", "running");
       html.removeAttribute("data-transition-reveal");
 
+      transitionActiveRef.current = true;
       setTransition({
         active: true,
         phase: "launching",
