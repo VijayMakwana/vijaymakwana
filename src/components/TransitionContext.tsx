@@ -48,9 +48,6 @@ interface PortfolioUIContextValue {
   isCollabOpen: boolean;
   openCollab: () => void;
   closeCollab: () => void;
-  isMobileNavOpen: boolean;
-  toggleMobileNav: () => void;
-  closeMobileNav: () => void;
   isResumeModalOpen: boolean;
   openResumeModal: () => void;
   closeResumeModal: () => void;
@@ -77,7 +74,6 @@ export function PortfolioUIProvider({
   const transitionActiveRef = useRef<boolean>(false);
 
   const [isCollabOpen, setIsCollabOpen] = useState(false);
-  const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [transition, setTransition] = useState<TransitionState>({
@@ -87,16 +83,7 @@ export function PortfolioUIProvider({
     originRect: null,
   });
 
-  // Sync HTML attributes for global stage shift & scroll locking
-  useEffect(() => {
-    const html = document.documentElement;
-    if (isMobileNavOpen) {
-      html.setAttribute("data-mobile-nav-open", "true");
-    } else {
-      html.removeAttribute("data-mobile-nav-open");
-    }
-  }, [isMobileNavOpen]);
-
+  // Sync HTML attribute for modal scroll locking
   useEffect(() => {
     const html = document.documentElement;
     if (isCollabOpen) {
@@ -181,23 +168,16 @@ export function PortfolioUIProvider({
   }, [toastMessage]);
 
   const openCollab = useCallback(() => {
-    setIsMobileNavOpen(false);
     setIsCollabOpen(true);
   }, []);
 
   const closeCollab = useCallback(() => setIsCollabOpen(false), []);
-  const toggleMobileNav = useCallback(
-    () => setIsMobileNavOpen((prev) => !prev),
-    []
-  );
-  const closeMobileNav = useCallback(() => setIsMobileNavOpen(false), []);
   const openResumeModal = useCallback(() => setIsResumeModalOpen(true), []);
   const closeResumeModal = useCallback(() => setIsResumeModalOpen(false), []);
 
   const navigateWithCard = useCallback(
     (card: TransitionCardTarget, originRect?: CardLaunchRect) => {
       setIsCollabOpen(false);
-      setIsMobileNavOpen(false);
       if (card.href === pathname) return;
 
       const reduced =
@@ -241,9 +221,6 @@ export function PortfolioUIProvider({
         isCollabOpen,
         openCollab,
         closeCollab,
-        isMobileNavOpen,
-        toggleMobileNav,
-        closeMobileNav,
         isResumeModalOpen,
         openResumeModal,
         closeResumeModal,

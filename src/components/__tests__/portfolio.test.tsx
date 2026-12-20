@@ -361,7 +361,7 @@ describe("Editorial Card-Deck Portfolio Redesign (F-1)", () => {
     ).toHaveAttribute("href", `mailto:${PERSONAL_INFO.email}`);
   });
 
-  it("Interactive flows: mobile nav toggle, carousel controls, skills tabs, projects filter & lightbox, and career CV button", () => {
+  it("Interactive flows: absent mobile drawer, carousel controls, skills tabs, projects filter & lightbox, and career CV button", () => {
     mockPathname = "/";
     const { unmount } = render(
       <SiteShell>
@@ -369,16 +369,19 @@ describe("Editorial Card-Deck Portfolio Redesign (F-1)", () => {
       </SiteShell>
     );
 
-    // Mobile menu drawer open & close
-    fireEvent.click(
-      screen.getByRole("button", { name: /Open navigation menu/i })
-    );
+    // Confirm mobile navigation drawer & hamburger trigger have been removed
     expect(
-      screen.getByRole("navigation", { name: /Mobile navigation/i })
-    ).toBeInTheDocument();
-    fireEvent.click(
-      screen.getAllByRole("button", { name: /Close navigation menu/i })[0]
-    );
+      screen.queryByRole("button", { name: /Open navigation menu/i })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("navigation", { name: /Mobile navigation/i })
+    ).not.toBeInTheDocument();
+
+    // Ctrl-click on monogram logo preserves native link navigation without transition overlay
+    fireEvent.click(screen.getByRole("link", { name: /Vijay Makwana — Home/i }), {
+      ctrlKey: true,
+    });
+    expect(document.querySelector(".vm-transition-layer")).not.toBeInTheDocument();
 
     // Mobile carousel controls & touch swipe
     const carousel = document.querySelector("[data-card-carousel]")!;
